@@ -427,6 +427,18 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-
 .variants button{min-height:42px}
 .wuchip{min-height:42px}
 .ghostbtn{min-height:42px}
+
+body.nonav nav.tabs{display:none}
+.choice{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,110,199,.45);background:rgba(18,5,43,.6);color:var(--ink)}
+.choice b{display:block;font-size:16px}.choice span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.choice.on{border-color:var(--cyan);background:rgba(45,226,230,.12);box-shadow:0 0 14px rgba(45,226,230,.35)}
+.sunav{display:flex;gap:10px;align-items:center;margin-top:6px}.sunav .ghost{flex:0 0 auto;min-height:56px;margin-top:10px;border-color:var(--cyan);color:var(--cyan)}.sunav .big{flex:1}
+.linkbtn{border:0;background:none;color:var(--pink);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:4px 0}
+.estbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.estbox div{border:1.5px solid rgba(45,226,230,.45);border-radius:12px;padding:8px;text-align:center}
+.estbox b{display:block;font-size:18px;color:var(--cyan)}.estbox small{color:var(--muted);font-size:12px}
+.pbrow{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(157,107,255,.22);padding:10px 0;margin-top:6px}.pbt{flex:1;min-width:0}.pbt b{display:block}.pbt small{color:var(--muted);font-size:13px}
+.pbb{display:flex;gap:6px}.pbb .xbtn{width:38px;height:38px;font-size:17px}.pbb .xbtn:disabled{opacity:.3}
+.pblib{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pblib button{border:1.5px solid rgba(45,226,230,.5);background:rgba(18,5,43,.6);color:var(--ink);border-radius:999px;min-height:40px;padding:0 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -450,7 +462,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-
 /* ================= PLAN DATA (from the 16-week workbook) ================= */
 const DAYS=['mon','tue','wed','thu','fri','sat','sun'];
 const DAYNAMES=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const TRAIN=['mon','tue','thu','fri'];
+let TRAIN=['mon','tue','thu','fri'];
 const LEGCOOL=["3–5 min easy walking","Choose 2–3 stretches, about 30–45 s per side: low-lunge hip flexor, figure-four or pigeon, half split or adductor stretch","1–2 min slow breathing. Stretching is for comfort and flexibility, not required for muscle recovery"];
 const YOGA=[["Cat-cow + thoracic rotations","2–3 min"],["Low lunge / hip-flexor stretch","45–60 s per side"],["Adductor rock-back or wide-knee child's pose","60–90 s"],["Half split","45–60 s per side"],["Figure-four or pigeon variation","45–60 s per side"],["Downward dog + gentle calf pedal","60 s"],["Thread-the-needle","45 s per side"],["Supported child's pose","1–2 min"],["Slow breathing","2–3 min"]];
 const LADDERS={
@@ -493,7 +505,7 @@ const HAND_LOG={
  5:{reps:'good attempts',sec:'best balance s',short:'attempts',
   how:{hs:'Each attempt is a single: get into your chest-to-wall or back-to-wall handstand, gently pull off the wall to find balance, then come back. Rest 30–60 s between. Log the number of good attempts and your longest balance.',
    hs2:'Easy day: a few relaxed attempts only, stopping well before you feel tired.'}}};
-const PLAN={
+const PLAN_GLUTE={
  mon:{type:'lift',title:"Glutes A",sub:"Heavy tension + core. Your main progression day.",
   walk:"Optional 10–15 min easy walk after dinner.",
   warm:["3–4 min easy walk or bike","3–5 relaxed 360° breaths","5–8 reps each: bodyweight squat, hip hinge, reverse lunge, adductor rock-back","8–10 bodyweight glute bridges","Hip thrust ramp-up sets (weights shown on the hip thrust card)","RDL and squat pattern ramp-up sets (shown on their cards)"],
@@ -551,12 +563,39 @@ const PLAN={
  sat:{type:'rest',title:"Relaxed walk",sub:"30–60 min relaxed walk. Optional restorative yoga. Finish feeling better, not tired.",walkMain:"30–60 min",walkSteps:"about 3,000–6,000",yoga:'opt'},
  sun:{type:'rest',title:"Rest day",sub:"Full rest, or a family walk with some gentle flexibility. Choose based on how you feel.",walkMain:"optional",yoga:'opt'}
 };
+let PLAN=PLAN_GLUTE;
+// Hip mobility warm-up (from 25 Nov 2026). Earlier sessions keep the warm-up list they were ticked against.
+const MOBILITY_FROM='2026-11-25';
+const HIP_WARM=["Half-kneeling hip flexor rocks: tuck your tailbone, squeeze the back glute, reach that arm up and rock forward 8 times, then hold 20 s. Both sides","90/90 hip switches ×8–10","Hip airplanes 2 × 5 per side, holding something for balance","10 glute bridges with a 3 s squeeze at the top"];
+PLAN_GLUTE.mon.warmNew=["3 min easy bike",...HIP_WARM,"5–8 reps each: bodyweight squat, hip hinge, reverse lunge","Hip thrust ramp-up sets (weights shown on the hip thrust card)","RDL and squat pattern ramp-up sets (shown on their cards)"];
+PLAN_GLUTE.thu.warmNew=["3 min easy bike",...HIP_WARM,"5–6 unweighted reverse lunges per side and 5–8 hip hinges","Lunge or split squat ramp-up sets per side (shown on its card)","1 easy practice set for the hip extension"];
+PLAN_GLUTE.fri.warmNew=["2–3 min easy bike","Wrist circles and rocks, 30 s","1 easy pike hold, then do the handstand micro-dose below",...HIP_WARM,"5–6 step-ups per side","1 light abduction set","Glute drive ramp-up sets (weights shown on its card); 1 practice set for the step-up"];
+function warmFor(p,w,dk){return p.warmNew&&dateOf(w,DAYS.indexOf(dk))>=parseDate(MOBILITY_FROM)?p.warmNew:p.warm}
+
+/* ================= OWN-PLAN MODE ================= */
+const DEFAULT_WARM=["3 min easy bike or brisk walk",...HIP_WARM,"1–2 lighter ramp-up sets of your first exercise"];
+function isCustom(){return store.settings.mode==='custom'}
+function H(k){const h=store.settings.health;return !!(h&&h[k])}
+function restLabel(sec){sec=+sec||90;return sec>=120?(sec%60?Math.floor(sec/60)+' min '+(sec%60)+' s':(sec/60)+' min'):sec+' s'}
+function compileEx(x){const restS=+x.restS||90;const vs=(Array.isArray(x.variants)?x.variants:[]).map(v=>String(v).trim()).filter(Boolean);
+ return{id:x.id,custom:1,name:x.name||'Exercise',sets:Math.max(1,Math.min(10,Math.round(+x.sets)||3)),reps:x.reps||'8–12',unit:x.unit||'kg',kind:x.unit==='sec'?'core':x.main?'comp':'iso',main:x.main?1:0,rest:restLabel(restS),restS,per:x.per?'per side':'',cue:x.cue||'',variants:vs.length?vs:undefined,retired:x.retired?1:0}}
+function compilePlan(cp){const P={};DAYS.forEach(d=>{const s=((cp||{}).days||{})[d]||{type:'rest'};
+ if(s.type==='lift')P[d]={type:'lift',title:s.title||'Workout',sub:'',warm:(s.warm&&s.warm.length?s.warm:DEFAULT_WARM),cool:LEGCOOL,walk:'',ex:(s.ex||[]).map(compileEx)};
+ else if(s.type==='active')P[d]={type:'rest',title:s.title||'Active rest',sub:'A walk, yoga or easy mobility. Finish feeling better, not tired.',walkMain:'optional',yoga:'opt'};
+ else P[d]={type:'rest',title:'Rest day',sub:'Full rest. A gentle walk is fine if you feel like it.',walkMain:'optional'}});return P}
+function applyPlan(){PLAN=isCustom()&&store.settings.customPlan?compilePlan(store.settings.customPlan):PLAN_GLUTE;TRAIN=DAYS.filter(d=>PLAN[d].type==='lift')}
+// Phones that already had data before plan modes existed are on the glute plan with all health notes on
+function ensureMode(){if(!store.settings.mode&&HAD_DATA){store.settings.mode='glute';store.settings.health={postpartum:true,breastfeeding:true,diabetes:true};store.settings.lowCarbSkip=true;cacheLocal()}}
+function mainLifts(){if(!isCustom())return [['mon','ht'],['mon','rdl'],['mon','sq'],['thu','bss'],['thu','bx'],['fri','gd']];
+ const out=[];DAYS.forEach(d=>(PLAN[d].ex||[]).forEach(e=>{if(e.main&&e.unit==='kg'&&!e.retired)out.push([d,e.id])}));
+ if(!out.length)DAYS.forEach(d=>(PLAN[d].ex||[]).forEach(e=>{if(e.unit==='kg'&&!e.retired&&out.length<6)out.push([d,e.id])}));return out}
 const CHECKPOINTS={"1-mon":"Baseline","4-sun":"Checkpoint 1 (week 4)","8-sun":"Checkpoint 2 (week 8)","12-sun":"Checkpoint 3 (week 12)","16-sun":"Final (week 16)"};
 const CP_ORDER=["1-mon","4-sun","8-sun","12-sun","16-sun"];
 
 /* ================= PROGRESSION RULES ================= */
-function phase(w){return w<=4?'Foundation':w<=8?'Build':w===9?'Deload':w<=13?'Growth':w<=15?'Consolidate':'Assessment'}
+function phase(w){if(isCustom()){const n=+store.settings.deloadEvery||0;return n&&w%n===0?'Deload':'Training'}return w<=4?'Foundation':w<=8?'Build':w===9?'Deload':w<=13?'Growth':w<=15?'Consolidate':'Assessment'}
 const PHASENOTE={
+ Training:"When every set reaches the top of the rep range, add the smallest step of weight next time. Otherwise aim for one more rep.",
  Foundation:"Learn positions and build consistency. Add reps before load. No extra sets in the first 4 weeks.",
  Build:"When every set reaches the top of the rep range, add the smallest sensible load. Extra sets only on Green days.",
  Deload:"Planned reset. Fewer sets, same technique, 3–4 reps in reserve. No PR chasing; easy skill practice only.",
@@ -594,7 +633,8 @@ function rng(r){const m=String(r).match(/(\d+)\D+(\d+)/);return m?[+m[1],+m[2]]:
 /* ================= STORAGE (on this phone) ================= */
 const LS='ggtracker-v1';
 let store={settings:{startDate:'2026-09-28'},days:{},photos:{}};
-try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c&&c.days){store=Object.assign(store,c);store.photos={}}}catch(e){}
+let HAD_DATA=false;
+try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c&&c.days){store=Object.assign(store,c);store.photos={};HAD_DATA=true}}catch(e){}
 let saveWarned=false;
 function cacheLocal(){try{const {photos,...rest}=store;localStorage.setItem(LS,JSON.stringify(rest))}catch(e){if(!saveWarned){saveWarned=true;toast('Could not save. Phone storage may be full.')}}}
 function dayId(w,d){return 'w'+w+'-'+d}
@@ -641,7 +681,7 @@ function isPressVar(e){return /press/i.test((e&&e.variant)||'')}
 // The plan changed on 3 Nov 2026 (more glute work, less quad work). Earlier sessions keep the plan they were done with.
 const PLAN2_FROM='2026-11-03';
 function isV2(w,d){return dateOf(w,DAYS.indexOf(d))>=parseDate(PLAN2_FROM)}
-function exVisible(ex,w,d,o){if(!ex.v)return true;if(o&&o.ex&&loggedSets(o.ex[ex.id]).length)return true;return ex.v===2?isV2(w,d):!isV2(w,d)}
+function exVisible(ex,w,d,o){if(ex.retired)return !!(o&&o.ex&&loggedSets(o.ex[ex.id]).length);if(!ex.v)return true;if(o&&o.ex&&loggedSets(o.ex[ex.id]).length)return true;return ex.v===2?isV2(w,d):!isV2(w,d)}
 function dayExList(w,d,o){const p=PLAN[d];if(!p||!p.ex)return[];o=o||getDay(w,d);return p.ex.filter(ex=>exVisible(ex,w,d,o))}
 // Sessions logged before the change keep the default variant they were shown (the first choice changed for some exercises)
 const OLD_DEFAULT_VARIANT={sq:'Hack squat',bss:'Bulgarian split squat'};
@@ -690,9 +730,11 @@ function dayProgress(w,d){
 
 /* ================= RENDER: HEADER ================= */
 const PHASEWEEKS={Foundation:'weeks 1 to 4',Build:'weeks 5 to 8',Deload:'week 9',Growth:'weeks 10 to 13',Consolidate:'weeks 14 and 15',Assessment:'week 16'};
+function appEyebrow(){return isCustom()?'My training':view.tab==='setup'&&!store.settings.mode?'Training tracker':'Glute growth'}
+function customPhaseNote(w){const n=+store.settings.deloadEvery||0;if(!n)return 'same plan every week';if(w%n===0)return 'fewer sets, easier effort';const nx=Math.ceil(w/n)*n;return nx<=16?'lighter week: week '+nx:'same plan every week'}
 function renderHeader(){
  const {w,d}=view,tp=todayPos();
- let track='';for(let i=1;i<=16;i++){const cls=[i<tp.w&&i!==w?'past':'',i===w?'cur':'',i===tp.w&&i!==w?'today':'',i===9?'dl':''].join(' ');
+ let track='';for(let i=1;i<=16;i++){const cls=[i<tp.w&&i!==w?'past':'',i===w?'cur':'',i===tp.w&&i!==w?'today':'',phase(i)==='Deload'?'dl':''].join(' ');
   track+=`<button class="${cls}" data-a="week" data-v="${i}" aria-label="Week ${i}, ${phase(i)}">${i}</button>`}
  let days='';DAYS.forEach((dd,i)=>{
   const dt=dateOf(w,i),pr=dayProgress(w,dd),o=getDay(w,dd);
@@ -703,14 +745,14 @@ function renderHeader(){
  const hdr=document.getElementById('hdr');
  if(view.tab==='food'){hdr.innerHTML=foodHeader();return}
  if(view.tab==='day'){const p=phase(w);
-  hdr.innerHTML=`<div class="sky"><div class="sunwrap"><div class="sun"></div></div><div class="toprow"><div><p class="eyebrow">Glute growth</p><h1 class="weeknum">Week ${w}<small>of 16</small></h1></div>
+  hdr.innerHTML=`<div class="sky"><div class="sunwrap"><div class="sun"></div></div><div class="toprow"><div><p class="eyebrow">${appEyebrow()}</p><h1 class="weeknum">Week ${w}<small>of 16</small></h1></div>
    <div class="navbtns"><button class="iconbtn" data-a="week" data-v="${w-1}" ${w<=1?'disabled':''} aria-label="Previous week">‹</button><button class="iconbtn" data-a="week" data-v="${w+1}" ${w>=16?'disabled':''} aria-label="Next week">›</button></div></div>
-   <div class="phaseline"><span class="phase">${p} phase<em>${PHASEWEEKS[p]}</em></span></div>
+   <div class="phaseline"><span class="phase">${isCustom()?(p==='Deload'?'Lighter week':'Training week')+'<em>'+customPhaseNote(w)+'</em>':p+' phase<em>'+PHASEWEEKS[p]+'</em>'}</span></div>
    ${showToday?'<button class="todaybtn" data-a="today">Back to today</button>':''}</div>
    <div class="ground"><div class="horizon"></div><div class="floor"></div><div class="tracker">${track}</div><div class="days">${days}</div></div>`;
  }else{
-  const t={progress:'Progress',guide:'Guide',settings:'Settings'}[view.tab];
-  hdr.innerHTML=`<div class="sky" style="min-height:130px"><div class="sunwrap"><div class="sun"></div></div><p class="eyebrow">Glute growth</p><h1 class="weeknum" style="font-size:clamp(34px,10.5vw,46px)">${t}</h1></div><div class="ground" style="height:46px"><div class="horizon"></div><div class="floor"></div></div>`;
+  const t={progress:'Progress',guide:'Guide',settings:'Settings',setup:'Welcome',plan:'My plan'}[view.tab];
+  hdr.innerHTML=`<div class="sky" style="min-height:130px"><div class="sunwrap"><div class="sun"></div></div><p class="eyebrow">${appEyebrow()}</p><h1 class="weeknum" style="font-size:clamp(34px,10.5vw,46px)">${t}</h1></div><div class="ground" style="height:46px"><div class="horizon"></div><div class="floor"></div></div>`;
  }
 }
 
@@ -930,7 +972,8 @@ function renderFood(){
   es.forEach(e=>{const m=entryMacros(e);h+=`<button class="frow entry" data-a="fedit" data-id="${e.id}"><span class="fn">${esc(tidyName(e.name)||'Quick add')}<small>${e.quick?'quick add':e.unitOnly?r1(e.g/100)+(r1(e.g/100)===1?' serving':' servings'):fmtG(e.g)+' '+uL(e)}${e.brand?', '+esc(e.brand):''}</small></span><span class="fm">${Math.round(m.kcal)} kcal<small>P ${r1(m.p)} C ${r1(m.c)} F ${r1(m.f)}</small></span></button>`});
   h+=`<div class="fmactions"><button class="addf" data-a="fadd" data-meal="${k}">+ Add food</button>${es.length>1?`<button class="more" data-a="fsavemeal" data-meal="${k}">Save as meal</button>`:''}</div></div>`});
  h+=`<details class="card" ${dOpen('targets',false)}><summary><h2>Targets</h2><span class="chev">›</span></summary>
-  <p class="small muted" style="margin:0 0 8px">Protein comes from your plan (1.6–2.0 g per kg). Your plan also recommends eating around weight-stable or a small surplus, not an aggressive deficit, while you build muscle. Carbs have a floor as well as a max: while you're breastfeeding, with LADA, stay at or above the floor rather than going as low as possible. Leave any box blank to just track it.</p>
+  <p class="small muted" style="margin:0 0 8px">Protein of about 1.6–2.0 g per kg of body weight supports muscle growth. Eat around weight-stable or a small surplus, not an aggressive deficit, while you build muscle. ${H('breastfeeding')||H('diabetes')?'Carbs have a floor as well as a max: while you\'re '+[H('breastfeeding')?'breastfeeding':'',H('diabetes')?'managing diabetes':''].filter(Boolean).join(' and ')+', stay at or above the floor rather than going as low as possible. ':''}Leave any box blank to just track it.</p>
+  <button class="ghost" style="width:100%;margin:0 0 10px;border-color:var(--cyan);color:var(--cyan)" data-a="estopen">Estimate my targets</button>
   <div class="grid2"><div class="fld"><label>Protein min (g)</label><input inputmode="numeric" data-tg="pmin" value="${esc(T.pmin)}"></div><div class="fld"><label>Protein max (g)</label><input inputmode="numeric" data-tg="pmax" value="${esc(T.pmax)}"></div>
   <div class="fld"><label>Carbs floor (g)</label><input inputmode="numeric" data-tg="cmin" value="${esc(T.cmin)}"></div><div class="fld"><label>Carbs max (g)</label><input inputmode="numeric" data-tg="c" value="${esc(T.c)}"></div>
   <div class="fld"><label>Calories (kcal)</label><input inputmode="numeric" data-tg="kcal" value="${esc(T.kcal)}"></div>
@@ -1055,8 +1098,9 @@ function suggestedKg(ex,w,prev){
  return allTop?Math.round((kg+(kg<20?1:2.5))*100)/100:kg;
 }
 function roundLoad(x,work){const step=work>=20?2.5:1;return Math.round(x/step)*step}
+function wuPlan(ex){return WU[ex.id]&&!ex.custom?WU[ex.id]:(ex.custom&&ex.main&&ex.unit==='kg'?[[.5,'6'],[.75,'3']]:null)}
 function renderWarmup(ex,w,dk,e){
- const plan=WU[ex.id];if(!plan)return '';
+ const plan=wuPlan(ex);if(!plan)return '';
  const typed=num(getPath(e,'sets.0.kg'));const sug=suggestedKg(ex,w,prevFor(ex,w,dk,e));const work=typed!=null&&typed>0?typed:sug;
  const done=e.wu||{};
  let inner;
@@ -1098,6 +1142,7 @@ const VQ_EX={lc:'seated leg curl form',dbug:'dead bug exercise form',pike:'pike 
 function videoFor(ex,w,dk,e){
  let label,q;
  if(ex.variants&&!(ex.ladder&&(e.variant||ex.variants[0])!=='Lat pulldown'&&ex.id==='pull2')){const v=e.variant||ex.variants[0];label=ex.id==='ht'&&(v==='Smith'||v==='Barbell')?v+' hip thrust':ex.id==='abA'||ex.id==='abC'?v+' abduction':ex.id==='lc2'?v+' leg curl':v;q=VQ[v]}
+ if(!q&&ex.custom&&ex.variants){label=e.variant||ex.variants[0];q=label+' exercise form'}
  if(!q&&ex.ladder){const L=LADDERS[ex.ladder],lv=currentLevel(ex.ladder,w,dk,ex.id);label=L.levels[lv-1][0];q=VQ[label]}
  if(!q){label=ex.name;q=VQ_EX[ex.id]||(ex.name+' exercise form')}
  const saved=(store.settings.videos||{})[q];
@@ -1192,7 +1237,7 @@ function gapIdeas(iso){
   const own=c.filter(x=>x.own).slice(0,3),rest=c.filter(x=>!x.own);const pick=[...own,...rest].slice(0,4);
   return{kind:'p',need,items:pick.map(x=>({food:x.food,own:x.own,por:portionFor(x.food,Math.min(need,40),'p')})).filter(x=>x.por)}}
  const cmn=num(T.cmin);
- if(cmn&&(!pmin||t.p>=pmin-2)&&t.c<cmn-10){const need=cmn-t.c;const skip=/pasta|bread|potato|quinoa|bulgur|rice|honey|chocolate/i;
+ if(cmn&&(!pmin||t.p>=pmin-2)&&t.c<cmn-10){const need=cmn-t.c;const skip=store.settings.lowCarbSkip?/pasta|bread|potato|quinoa|bulgur|rice|honey|chocolate/i:/honey|chocolate|sweets|candy|cookie|biscuit/i;
   const sugary=f=>{const p=f.per100;if(p.sug!=null)return p.sug>15||p.sug/Math.max(p.c,1)>.4;return f.src!=='builtin'&&p.c>40&&(p.fib||0)/Math.max(p.c,1)<.12};
   const c=foodPool().filter(x=>{const f=x.food.per100;return f.c>=5&&f.c*4/Math.max(f.kcal,1)>=.25&&!skip.test(x.food.name)&&!sugary(x.food)}).map(x=>{const f=x.food.per100;return Object.assign(x,{score:(x.own?15+x.uses*2:0)+(f.fib||0)/Math.max(f.c,1)*40+f.p/Math.max(f.kcal,1)*150})}).sort((a,b)=>b.score-a.score);
   const own=c.filter(x=>x.own).slice(0,3),rest=c.filter(x=>!x.own);const pick=[];let legumes=0;
@@ -1217,16 +1262,15 @@ function mealByTime(){const hr=new Date().getHours();return hr<11?'breakfast':hr
 // Simple pattern checks on your own logs, with advice taken from your plan.
 function isoToWD(iso){const s=parseDate(store.settings.startDate),d=dateFromIso(iso);const diff=Math.round((d-s)/864e5);if(diff<0||diff>=112)return null;return{w:Math.floor(diff/7)+1,dk:DAYS[diff%7]}}
 function recentDays(n){const out=[];const t=isoToday();for(let i=n-1;i>=0;i--){const iso=addDays(t,-i);const wd=isoToWD(iso);out.push({iso,wd,o:wd?getDay(wd.w,wd.dk):{}})}return out}
-const MAIN_LIFTS=[['mon','ht'],['mon','sq'],['thu','bss'],['thu','bx'],['fri','gd']];
 function liftStalls(){const out=[];const tIso=isoToday();
- MAIN_LIFTS.forEach(([dk,id])=>{const ex=findEx(dk,id);const sess={};
+ mainLifts().forEach(([dk,id])=>{const ex=findEx(dk,id);if(!ex)return;const sess={};
   for(let w=1;w<=16;w++){const o=getDay(w,dk),e=o.ex&&o.ex[id];if(!e)continue;const v=e.variant||(ex.variants?ex.variants[0]:'');
    const ls=loggedSets(e).filter(s=>num(s.kg)!=null&&num(s.reps));if(!ls.length)continue;
    const e1=Math.max(...ls.map(s=>num(s.kg)*(1+num(s.reps)/30)));const key=prName(ex,v);(sess[key]=sess[key]||[]).push({w,e1,iso:isoOf(dateOf(w,DAYS.indexOf(dk)))})}
   Object.entries(sess).forEach(([key,list])=>{if(list.length<4)return;const last=list.slice(-3),before=list.slice(0,-3);
    const bestBefore=Math.max(...before.map(x=>x.e1)),bestLast=Math.max(...last.map(x=>x.e1));
    const span=(dateFromIso(last[2].iso)-dateFromIso(last[0].iso))/864e5;const fresh=(dateFromIso(tIso)-dateFromIso(last[2].iso))/864e5<=10;
-   if(bestLast<=bestBefore*1.005&&span>=13&&fresh&&!last.some(x=>x.w===9))out.push(key)})});
+   if(bestLast<=bestBefore*1.005&&span>=13&&fresh&&!last.some(x=>phase(x.w)==='Deload'))out.push(key)})});
  return out}
 function computeInsights(){
  const I=[];const T=store.settings.targets,pmin=num(T.pmin),kt=num(T.kcal);
@@ -1254,7 +1298,7 @@ function computeInsights(){
   if(hit/logged.length<.5)I.push({tone:'watch',title:`Protein target hit on ${hit} of ${logged.length} logged days`,tip:'Aim for 25–35 g at each meal rather than catching up at night. The Close the gap card on the Food tab suggests portions from foods you already eat.'});
   else if(hit/logged.length>=.8)I.push({tone:'good',title:`Protein on target ${hit} of ${logged.length} logged days`,tip:'Great consistency. This is the nutrition habit that matters most for growth.'})}
  {const cmn=num(T.cmin);if(cmn&&logged.length>=4){const low=logged.filter(x=>x.iso<isoToday()&&dayTotals(x.iso).c<cmn).length;
-  if(low>=3)I.push({tone:'watch',title:`Carbs under your ${cmn} g floor on ${low} days this week`,tip:'While you are breastfeeding with LADA, keep carbs at or above your floor rather than as low as possible. Add legumes, berries or dairy, ideally around training. Nausea, vomiting, stomach pain or unusual tiredness need checking straight away.'})}}
+  if(low>=3)I.push({tone:'watch',title:`Carbs under your ${cmn} g floor on ${low} days this week`,tip:(H('breastfeeding')||H('diabetes')?'While you are '+[H('breastfeeding')?'breastfeeding':'',H('diabetes')?'managing diabetes':''].filter(Boolean).join(' and ')+', keep carbs at or above your floor rather than as low as possible. ':'Your carb floor fuels your training. ')+'Add legumes, berries or dairy, ideally around training.'+(H('diabetes')?' Nausea, vomiting, stomach pain or unusual tiredness need checking straight away.':'')})}}
  if(kt&&logged.length>=4){const under=logged.filter(x=>dayTotals(x.iso).kcal<kt-300).length;
   if(under>=4)I.push({tone:'watch',title:`Calories more than 300 under target on ${under} of ${logged.length} days`,tip:'Your plan is weight-stable or a small surplus while building muscle. Add energy around foods you already eat, especially on training days.'+(stalls.length?' This may also be why a lift has stalled.':'')})}
  // bodyweight trend
@@ -1284,7 +1328,7 @@ function renderInsights(){
 function stepGoal(){const g=num(store.settings.stepGoal);return g>0?g:8000}
 function fmtSteps(n){return Math.round(n).toLocaleString('en-GB')}
 function stepsNote(v){const n=num(v);if(n==null)return `Goal ${fmtSteps(stepGoal())} steps`;const pct=Math.round(n/stepGoal()*100);return n>=stepGoal()?`Goal reached (${pct}%)`:`${pct}% of your ${fmtSteps(stepGoal())} goal`}
-function stepsField(o){return `<div class="fld"><label>Steps today (Garmin)</label><input inputmode="numeric" data-f="daily.steps" data-steps="1" value="${esc(getPath(o,'daily.steps')||'')}" placeholder="e.g. 8500"><span class="unit stepnote" style="text-align:left">${stepsNote(getPath(o,'daily.steps'))}</span></div>`}
+function stepsField(o){return `<div class="fld"><label>Steps today${isCustom()?'':' (Garmin)'}</label><input inputmode="numeric" data-f="daily.steps" data-steps="1" value="${esc(getPath(o,'daily.steps')||'')}" placeholder="e.g. 8500"><span class="unit stepnote" style="text-align:left">${stepsNote(getPath(o,'daily.steps'))}</span></div>`}
 /* Remember which expandable sections are open, so re-drawing the page never closes them */
 const openState={};
 function dOpen(key,def){const v=key in openState?openState[key]:def;return `data-ok="${key}"${v?' open':''}`}
@@ -1300,9 +1344,10 @@ function renderDay(){
  h+=renderCheckin(w,dk,o,p);
  const cp=CHECKPOINTS[w+'-'+dk];if(cp)h+=renderMeasure(w,dk,o,cp);
  if(p.type==='lift'){
-  if(light==='red')h+=`<div class="card"><h2>Recovery day</h2><p>Red means rest and address the underlying issue: illness, marked pelvic symptoms, pain that's getting worse, dizziness or unusual bleeding. A gentle walk or restorative yoga is fine if it feels good. You can still open the workout below if things change.</p></div>`;
-  h+=renderChecklist(w,dk,o,'warm','Warm-up',p.warm,light!=='red','Fuel: some protein and carbs 1–3 h before. Warm-up sets are not logged.');
-  dayExList(w,dk,o).forEach(ex=>h+=renderEx(w,dk,o,ex,light));
+  if(light==='red')h+=`<div class="card"><h2>Recovery day</h2><p>Red means rest and address the underlying issue: illness, ${H('postpartum')?'marked pelvic symptoms, ':''}pain that's getting worse, dizziness${H('postpartum')?' or unusual bleeding':''}. A gentle walk or restorative yoga is fine if it feels good. You can still open the workout below if things change.</p></div>`;
+  h+=renderChecklist(w,dk,o,'warm','Warm-up',warmFor(p,w,dk),light!=='red','Fuel: some protein and carbs 1–3 h before. Warm-up sets are not logged.');
+  {const L=dayExList(w,dk,o);if(!L.length&&isCustom())h+=`<div class="card"><h2>No exercises yet</h2><p class="small">Add your exercises for ${esc(DAYNAMES[d])} in your plan.</p><button class="big" data-a="editplan">Edit my plan</button></div>`;
+   L.forEach(ex=>h+=renderEx(w,dk,o,ex,light))}
   h+=renderChecklist(w,dk,o,'cool','Cool-down',p.cool,false);
  }else{
   h+=renderRest(w,dk,o,p);
@@ -1319,20 +1364,20 @@ function renderCheckin(w,dk,o,p){
  const LIC={green:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 13c-4 0-6-2.5-6-6 4 0 6 2.5 6 6zM12 11c0-3.5 2-6 6-6 0 3.5-2 6-6 6z"/></svg>',amber:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5c8 0 14 4 14 11-5 1.5-10-1-12-5"/><path d="M5 5c1 5 5 10 12 12"/><path d="M17 17l3 3"/></svg>',red:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15.5A8 8 0 1 1 8.5 6a6.3 6.3 0 0 0 9.5 9.5z"/></svg>'};const lb=(k,cls,t)=>`<button class="${cls} ${L===k?'on':''}" data-a="light" data-v="${k}">${LIC[k]}${t}</button>`;
  let ban='';
  if(L==='amber')ban=`<div class="banner a"><b>Amber.</b> Keep the main lifts at about 3 reps in reserve. Accessories drop a set and are optional today. Never turn one good session into three bad days.</div>`;
- if(L==='red')ban=`<div class="banner r"><b>Red.</b> Recovery day. If bleeding is heavy, or you have large clots, dizziness, fever or pelvic pain, get medical help.</div>`;
+ if(L==='red')ban=`<div class="banner r"><b>Red.</b> Recovery day.${H('postpartum')?' If bleeding is heavy, or you have large clots, dizziness, fever or pelvic pain, get medical help.':' If you feel unwell, rest and get medical help if it gets worse.'}</div>`;
  const pel=c.pelvic,bl=c.bleed;
  return `<details class="card" ${dOpen('ci-'+w+'-'+dk,p.type==='lift'&&!L)}><summary><h2>How are you today?</h2><span class="count">${L?({green:'Green',amber:'Amber',red:'Red'})[L]:'Check in'} <span class="chev">›</span></span></summary>
  <div class="lights">${lb('green','g','Green')}${lb('amber','a','Amber')}${lb('red','r','Red')}</div>
- <p class="small muted" style="margin:6px 0 0">Green: normal energy, no concerning symptoms. Amber: poor sleep or unusually tired. Red: illness, pelvic symptoms, pain that's getting worse, dizziness or unusual bleeding.</p>${ban}
+ <p class="small muted" style="margin:6px 0 0">Green: normal energy, no concerning symptoms. Amber: poor sleep or unusually tired. Red: illness, ${H('postpartum')?'pelvic symptoms, ':''}pain that's getting worse, dizziness${H('postpartum')?' or unusual bleeding':''}.</p>${ban}
  <div class="grid2">
   <div class="fld"><label>Sleep last night (h)</label><input inputmode="decimal" data-f="checkin.sleep" value="${esc(c.sleep||'')}"></div>
   <div class="fld"><label>Morning weight (kg)</label><input inputmode="decimal" data-f="checkin.weight" value="${esc(c.weight||'')}"></div>
   <div class="fld"><label>Energy (1–5)</label><input inputmode="numeric" data-f="checkin.energy" value="${esc(c.energy||'')}"></div>
  </div>
- <h3>Pelvic symptoms (leaking, heaviness, doming)?</h3>
+ ${H('postpartum')?`<h3>Pelvic symptoms (leaking, heaviness, doming)?</h3>
  <div class="seg"><button class="${pel==='no'?'on':''}" data-a="seg" data-f="checkin.pelvic" data-v="no">No</button><button class="${pel==='yes'?'on':''}" data-a="seg" data-f="checkin.pelvic" data-v="yes">Yes</button></div>
  <h3>Bleeding or spotting today?</h3>
- <div class="seg"><button class="${bl==='no'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="no">No</button><button class="${bl==='light'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="light">Spotting</button><button class="${bl==='yes'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="yes">Bleeding</button></div>
+ <div class="seg"><button class="${bl==='no'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="no">No</button><button class="${bl==='light'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="light">Spotting</button><button class="${bl==='yes'?'on':''}" data-a="seg" data-f="checkin.bleed" data-v="yes">Bleeding</button></div>`:''}
  </details>`;
 }
 function renderChecklist(w,dk,o,key,title,items,open,note){
@@ -1439,7 +1484,7 @@ function renderEx(w,dk,o,ex,light){
  h+='</div>';
  if(ex.kind!=='skill'&&ex.kind!=='core')h+=`<div class="exfoot"><div class="fld"><label>Final RIR</label><input inputmode="numeric" data-f="ex.${ex.id}.rir" value="${esc(e.rir||'')}"></div><div class="fld"><label>Note</label><input data-f="ex.${ex.id}.note" value="${esc(e.note||'')}"></div></div>`;
  else h+=`<div class="fld" style="margin-top:10px"><label>Note</label><input data-f="ex.${ex.id}.note" value="${esc(e.note||'')}"></div>`;
- h+=`<details style="margin-top:6px" ${dOpen('cue-'+w+'-'+dk+'-'+ex.id,false)}><summary class="more">Technique cue</summary><p class="cue">${esc(ex.cue)}</p></details></section>`;
+ h+=`${ex.cue?`<details style="margin-top:6px" ${dOpen('cue-'+w+'-'+dk+'-'+ex.id,false)}><summary class="more">Technique cue</summary><p class="cue">${esc(ex.cue)}</p></details>`:''}</section>`;
  return h;
 }
 function renderRest(w,dk,o,p){
@@ -1553,14 +1598,16 @@ function renderProgress(){
  <div class="compare">${first?`<figure><img src="${esc(photoURL(first.m.photos[ang]))}" alt=""><figcaption>${esc(first.label)}</figcaption></figure>`:'<div class="empty">Add photos on your checkpoint days</div>'}
  ${last?`<figure><img src="${esc(photoURL(last.m.photos[ang]))}" alt=""><figcaption>${esc(last.label)}</figcaption></figure>`:'<div class="empty">Your next checkpoint will appear here</div>'}</div></div>`;
  // Key lifts
- const key=[['ht','mon','Hip thrust'],['rdl','mon','Romanian deadlift'],['sq','mon','Squat pattern'],['bss','thu','Split squat / lunge'],['bx','thu','Hip extension'],['gd','fri','Glute drive']];
- h+=`<div class="card"><h2>Main lifts</h2><p class="small muted" style="margin:0 0 4px">Best set each week (heaviest load, then most reps).</p>`;
+ const key=isCustom()?mainLifts().map(([d,id])=>[id,d,(findEx(d,id)||{}).name||'Exercise']):[['ht','mon','Hip thrust'],['rdl','mon','Romanian deadlift'],['sq','mon','Squat pattern'],['bss','thu','Split squat / lunge'],['bx','thu','Hip extension'],['gd','fri','Glute drive']];
+ h+=`<div class="card"><h2>Main lifts</h2><p class="small muted" style="margin:0 0 4px">Best set each week (heaviest load, then most reps).${isCustom()?' Mark exercises as main lifts in your plan to choose which show here.':''}</p>`;
+ if(!key.length)h+=`<p class="small muted">Add weighted exercises to your plan and they'll appear here.</p>`;
  key.forEach(([id,d,name])=>{const pts=[];let lastTxt='No sets logged yet';
   for(let w=1;w<=16;w++){const e=(getDay(w,d).ex||{})[id];const ls=loggedSets(e).filter(s=>num(s.kg)!=null);if(!ls.length)continue;
    ls.sort((a,b2)=>num(b2.kg)-num(a.kg)||(num(b2.reps)||0)-(num(a.reps)||0));pts.push([w,num(ls[0].kg)]);lastTxt=`Week ${w}: ${ls[0].kg} kg × ${ls[0].reps||'NR'}${e.variant?' ('+e.variant+')':''}`}
   h+=`<div class="lift"><div class="row"><b>${name}</b><span class="small muted">${esc(lastTxt)}</span></div>${spark(pts)}</div>`});
  h+='</div>';
  // Skills
+ if(!isCustom()){
  h+=`<div class="card"><h2>Skills</h2><div class="tbl"><table><tr><th>Week</th><th>Push-up</th><th>Pull-up</th><th>Handstand</th></tr>`;
  let any=false;
  for(let w=1;w<=16;w++){const cell=(ladder,ids,mode)=>{let lv=null,best=null,ass=null,reps=null;
@@ -1571,8 +1618,9 @@ function renderProgress(){
   const pu=cell('push',[['push','tue'],['pum','thu']],'reps'),pl=cell('pull',[['pull','tue'],['pull2','fri']],'pull'),hs=cell('hand',[['hs','tue'],['hs2','fri']],'hold');
   if(pu||pl||hs)h+=`<tr><td>${w}</td><td>${pu||'NR'}</td><td>${pl||'NR'}</td><td>${hs||'NR'}</td></tr>`}
  h+=`</table></div>${any?'':'<p class="small muted">Your levels and best reps fill in automatically as you log Tuesday and Friday.</p>'}</div>`;
+ }
  // Weekly summary
- h+=`<div class="card"><h2>Weekly summary</h2><div class="tbl"><table><tr><th>Wk</th><th>Sessions</th><th>Steps/day</th><th>Yoga</th><th>Protein</th><th>Sleep</th><th>Energy</th><th>Pelvic</th><th>Weight</th></tr>`;
+ h+=`<div class="card"><h2>Weekly summary</h2><div class="tbl"><table><tr><th>Wk</th><th>Sessions</th><th>Steps/day</th><th>Yoga</th><th>Protein</th><th>Sleep</th><th>Energy</th>${H('postpartum')?'<th>Pelvic</th>':''}<th>Weight</th></tr>`;
  const tp=todayPos();
  for(let w=1;w<=Math.max(tp.w,1);w++){const ds=DAYS.map(d=>getDay(w,d));
   const avg=(f)=>{const v=ds.map(f).map(num).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b2)=>a+b2,0)/v.length*10)/10:'NR'};
@@ -1581,7 +1629,7 @@ function renderProgress(){
   const sess=TRAIN.filter(d=>sessionDone(w,d)).length;
   const yoga=ds.filter(o=>getPath(o,'daily.yoga')).length;
   const pel=ds.some(o=>getPath(o,'checkin.pelvic')==='yes')?'Yes':ds.some(o=>getPath(o,'checkin.pelvic')==='no')?'No':'NR';
-  h+=`<tr><td>${w}</td><td>${sess}/4</td><td>${(()=>{const v=avg(o=>getPath(o,'daily.steps'));return v==='NR'?v:fmtSteps(v)})()}</td><td>${yoga}</td><td>${protAvg(w)}</td><td>${avg(o=>getPath(o,'checkin.sleep'))}</td><td>${avg(o=>getPath(o,'checkin.energy'))}</td><td>${pel}</td><td>${weekWeightAvg(w)??'NR'}</td></tr>`}
+  h+=`<tr><td>${w}</td><td>${sess}/${TRAIN.length}</td><td>${(()=>{const v=avg(o=>getPath(o,'daily.steps'));return v==='NR'?v:fmtSteps(v)})()}</td><td>${yoga}</td><td>${protAvg(w)}</td><td>${avg(o=>getPath(o,'checkin.sleep'))}</td><td>${avg(o=>getPath(o,'checkin.energy'))}</td>${H('postpartum')?'<td>'+pel+'</td>':''}<td>${weekWeightAvg(w)??'NR'}</td></tr>`}
  h+=`</table></div></div>`;
  h+=`<div class="card"><h2>Export</h2><p class="small">A spreadsheet of every logged set (unlogged planned sets show as NR), or a full backup you can restore later.</p>
  <div class="seg"><button data-a="csv">Sets CSV</button><button data-a="foodcsv">Food CSV</button><button data-a="backup">Backup</button></div></div>`;
@@ -1589,7 +1637,38 @@ function renderProgress(){
 }
 
 /* ================= RENDER: GUIDE + SETTINGS ================= */
+function safetyItems(){const pp=H('postpartum');return (pp?`<li><b>Pelvic floor:</b> leaking, heaviness, bulging, pelvic pain or worsening pressure: reduce load, exhale through the hard part and consider pelvic-health physio.</li>
+  <li><b>Doming:</b> regress the exercise or lever and improve breathing and stacking before progressing.</li>`:'')+`
+  <li><b>Pain:</b> mild discomfort up to about 3 out of 10 that settles by the next morning is fine. Pain that sharpens, spreads, causes numbness, swelling or is worse the next day means change or stop that exercise and see a physio.</li>
+  <li><b>Low back:</b> if back pain comes back, swap to supported or machine versions for a while. Don't arch your lower back at the top of hip thrusts or back extensions.</li>
+  <li><b>Urgent back red flags:</b> new bowel or bladder problems, saddle numbness, new leg weakness. Get urgent medical assessment.</li>`+(pp?`
+  <li><b>Bleeding:</b> irregular, heavy or changed bleeding is a medical question, not a programming one. Get it reviewed before pushing hard into later blocks. Seek urgent help for heavy bleeding, large clots, dizziness, fainting, fever or pelvic pain.</li>`:'')+(H('breastfeeding')?`
+  <li><b>Breastfeeding:</b> moderate exercise is generally compatible. Feeding or pumping before training can help comfort. Avoid aggressive calorie restriction during a muscle-gain block.</li>`:'')+(H('diabetes')?`
+  <li><b>Diabetes:</b> keep carbs at or above your floor rather than as low as possible. Nausea, vomiting, stomach pain, unusual tiredness or fast breathing need checking straight away. If you use insulin, ask your team about lows during and after training, and keep fast carbs in your gym bag.</li>`:'')}
+function fuelCard(){const T=store.settings.targets,v=k=>num(T[k]);return `<div class="card"><h2>Fuel</h2><ul>
+  <li><b>Protein:</b> ${v('pmin')?v('pmin')+(v('pmax')?'–'+v('pmax'):'')+' g a day':'1.6–2.0 g per kg a day'}, spread over 3–5 meals of about 25–35 g.</li>
+  <li><b>Calories:</b> ${v('kcal')?'about '+v('kcal')+' kcal. ':''}Weight-stable or a small surplus while building muscle. Let your weekly weight average guide changes of about 150 kcal.</li>
+  <li><b>Carbs:</b> ${v('cmin')?'at least '+v('cmin')+' g'+(v('c')?', up to about '+v('c')+' g':'')+'. ':v('c')?'about '+v('c')+' g. ':''}${store.settings.lowCarbSkip?'Mostly legumes, dairy, berries, oats and vegetables':'Mostly legumes, dairy, fruit, oats, whole grains and vegetables'}, with protein or fat alongside. Put the biggest share around training.</li>
+  <li><b>Fibre:</b> ${v('fib')?v('fib')+' g or more':'25 g or more'}. It keeps you full and slows how fast carbs reach your blood.</li>
+  <li><b>Walk after meals:</b> 10–15 minutes helps digestion${H('diabetes')?' and your glucose':''}.</li>
+  <li><b>Hydration:</b> drink to thirst, aim for pale-yellow urine.${H('breastfeeding')?' Breastfeeding adds to what you need.':''}</li></ul>
+  <p class="small muted" style="margin:6px 0 0">These follow the targets you set on the Food tab.</p></div>`}
+function renderGuideCustom(){const n=+store.settings.deloadEvery||0;const ord=x=>x+(x===2?'nd':x===3?'rd':'th');
+ return `<div class="guide">
+ <div class="card"><h2>How your tracker works</h2><p>Log each set as you go. The faded numbers under each box show what you did last time, and the tip under "Last time" tells you whether to add weight or reps today.</p><p>Keep the weight the same until every set reaches the top of your rep range, then add the smallest step: 2.5–5% on big lifts or the next pin on machines. Main lifts show ramp-up weights once you type today's weight in set 1.</p></div>
+ <div class="card"><h2>Effort and rest</h2><ul>
+  <li>Main lifts: stop 1–2 reps before you'd fail (RIR 1–2). Smaller exercises: 0–2 reps in reserve.</li>
+  <li>Rest 2–3 min on big lifts and 60–120 s on smaller ones. Tap ✓ after a set to start the rest timer.</li>
+  <li>Keep your main exercises the same for 6–10 weeks so you can see progress.</li>
+  <li>Slept badly or feeling run down? Tap Amber in the check-in: keep the main lifts and do one set fewer of the rest.</li>
+  <li>Judge progress by strength, measurements and photos over months, not by soreness.</li></ul></div>
+ <div class="card"><h2>Lighter weeks</h2><p>${n?'Every '+ord(n)+' week is lighter: about 60% of your sets and 3–4 reps in reserve. It clears tiredness so you come back stronger.':'You train the same every week. If you start feeling run down, turn on lighter weeks in Settings.'}</p></div>
+ <div class="card"><h2>Warming up</h2><p>Start with 3 minutes of easy cardio and a few hip mobility drills, then 1–2 lighter ramp-up sets of your first exercise. You can change each day's warm-up in your plan.</p></div>
+ <div class="card"><h2>Symptoms and safety</h2><ul>${safetyItems()}</ul></div>
+ ${fuelCard()}
+ </div>`}
 function renderGuide(){
+ if(isCustom())return renderGuideCustom();
  const ph=[[1,'1–4','Foundation','~15 main glute sets + ~4 abduction','2–3 → 1–2','Add reps first; no extra sets. Own the skill regressions.'],[5,'5–8','Build','15–16 if recovery is good','1–2','Add the smallest load after the top of the range. Less pull-up assistance, lower push-up incline.'],[9,'9','Deload','~50–65% of normal sets','3–4','No PR chasing. Easy skills only.'],[10,'10–13','Growth','15–17, up to ~18 if justified','1–2','Double progression; one extra set at a time.'],[14,'14–15','Consolidate','Hold volume','1–2','Clean rep and load PRs.'],[16,'16','Assessment','Reduce ~25–35%','2–3','Re-test skills; final measurements.']];
  return `<div class="guide">
  <div class="card"><h2>How this tracker progresses</h2><p>Each week shows the sets and reps-in-reserve for that phase. Rep ranges stay the same (double progression): keep the load until every set hits the top of the range at the target RIR, then add the smallest step, 2.5–5% on big lifts or the next pin on machines. The "last time" box on each exercise tells you which to do today.</p><p>Extra sets marked "+1 if Green" are only for good-recovery days.</p></div>
@@ -1602,28 +1681,14 @@ function renderGuide(){
   <li>Poor sleep: keep the main lifts, reduce accessory volume and use about 3 RIR.</li>
   <li>Walking supports recovery and metabolic health. HIIT is optional and not required for glute growth.</li>
   <li>Judge progress by measurements, photos, strength and symptoms over months, not soreness or burn.</li></ul></div>
- <div class="card"><h2>Symptoms and safety</h2><ul>
-  <li><b>Pelvic floor:</b> leaking, heaviness, bulging, pelvic pain or worsening pressure: reduce load, exhale through the hard part and consider pelvic-health physio.</li>
-  <li><b>Doming:</b> regress the exercise or lever and improve breathing and stacking before progressing.</li>
-  <li><b>Low back:</b> if back pain comes back, swap to supported or machine versions for a while. Don't arch your lower back at the top of hip thrusts or back extensions.</li>
-  <li><b>Urgent back red flags:</b> new bowel or bladder problems, saddle numbness, new leg weakness. Get urgent medical assessment.</li>
-  <li><b>Bleeding:</b> irregular, heavy or changed bleeding is a medical question, not a programming one. Get it reviewed before pushing hard into later blocks. Seek urgent help for heavy bleeding, large clots, dizziness, fainting, fever or pelvic pain.</li>
-  <li><b>Breastfeeding:</b> moderate exercise is generally compatible. Feeding or pumping before training can help comfort. Avoid aggressive calorie restriction during a muscle-gain block.</li>
-  <li><b>Diabetes (LADA):</b> keep carbs at or above your floor while breastfeeding rather than as low as possible. Nausea, vomiting, stomach pain, unusual tiredness or fast breathing need checking straight away. If you start insulin, ask your team about lows during and after training, and keep fast carbs in your gym bag.</li></ul></div>
- <div class="card"><h2>Fuel</h2>${(()=>{const T=store.settings.targets,v=k=>num(T[k]);return `<ul>
-  <li><b>Protein:</b> ${v('pmin')?v('pmin')+(v('pmax')?'–'+v('pmax'):'')+' g a day':'1.6–2.0 g per kg a day'}, spread over 3–5 meals of about 25–35 g.</li>
-  <li><b>Calories:</b> ${v('kcal')?'about '+v('kcal')+' kcal. ':''}Weight-stable or a small surplus while building muscle. Let your weekly weight average guide changes of about 150 kcal.</li>
-  <li><b>Carbs:</b> ${v('cmin')?'at least '+v('cmin')+' g'+(v('c')?', up to about '+v('c')+' g':'')+'. ':''}Mostly legumes, dairy, berries, oats and vegetables, with protein or fat alongside. Put the biggest share around training.</li>
-  <li><b>Fibre:</b> ${v('fib')?v('fib')+' g or more':'25 g or more'}. It slows how fast carbs reach your blood.</li>
-  <li><b>Walk after meals:</b> 10–15 minutes helps your glucose.</li>
-  <li><b>Hydration:</b> drink to thirst, aim for pale-yellow urine. Breastfeeding adds to what you need.</li></ul>
-  <p class="small muted" style="margin:6px 0 0">These follow the targets you set on the Food tab.</p>`})()}</div>
+ <div class="card"><h2>Symptoms and safety</h2><ul>${safetyItems()}</ul></div>
+ ${fuelCard()}
  <div class="card"><h2>Progression ladders</h2>${Object.values(LADDERS).map(L=>`<h3>${L.name}</h3><ol style="padding-left:20px;margin:0">${L.levels.map(l=>`<li class="small">${esc(l[0])}: ${esc(l[1])}. Move up when ${esc(l[2].charAt(0).toLowerCase()+l[2].slice(1))}.</li>`).join('')}</ol>`).join('')}<p class="small muted">Advance only when the current level is controlled for at least two sessions.</p></div>
  </div>`;
 }
 function renderSettings(){
  const S=store.settings.sound;const sb=(k,v,t)=>`<button class="${String(S[k])===String(v)?'on':''}" data-a="sndset" data-k="${k}" data-v="${v}">${t}</button>`;
- return `<div class="card"><h2>Daily step goal</h2><p class="small muted" style="margin:0 0 8px">Type your Garmin step count on the Today tab. Days you reach this goal light up on the consistency grid. Your plan's walks are about 100 steps a minute.</p>
+ return settingsPlanCards()+`<div class="card"><h2>Daily step goal</h2><p class="small muted" style="margin:0 0 8px">Type your ${isCustom()?'':'Garmin '}step count on the Today tab. Days you reach this goal light up on the consistency grid. A brisk walk is about 100 steps a minute.</p>
  <div class="fld" style="max-width:200px"><label>Steps per day</label><input inputmode="numeric" data-set="stepGoal" value="${esc(store.settings.stepGoal||8000)}"></div></div>
  <div class="card"><h2>Rest timer sound</h2>
  <p class="small muted" style="margin:0 0 10px">A retro chime when your rest is over, with optional beeps for the last 3 seconds. It plays over your music without pausing it.</p>
@@ -1643,20 +1708,173 @@ function renderSettings(){
  <div class="card"><h2>Start again</h2><p class="small">Clears every workout, check-in, measurement, photo and food log, plus your saved foods and meals. Settings and targets are kept. Download a backup first.</p><button class="ghost" data-a="reset">Clear all data</button></div>`;
 }
 
+/* ================= SETUP (first run) + FOOD TARGET ESTIMATE ================= */
+function mondayOf(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function estDefaults(){return Object.assign({sex:'f',age:'',height:'',weight:'',act:'b',goal:'gain',bf:H('breastfeeding')?'some':'no'},store.settings.est||{})}
+function suInit(){if(!view.su)view.su={step:'mode',d:{mode:'',start:isoOf(mondayOf(new Date())),deloadEvery:6,health:{postpartum:false,breastfeeding:false,diabetes:false},est:estDefaults()}}}
+function suSteps(){return view.su.solo?['food']:view.su.d.mode==='custom'?['mode','start','deload','health','food']:['mode','start','health','food']}
+function estimate(e){const kg=num(e.weight),cm=num(e.height),age=num(e.age);if(!(kg>=30&&kg<=250&&cm>=120&&cm<=230&&age>=14&&age<=100))return null;
+ let kcal=(10*kg+6.25*cm-5*age+(e.sex==='m'?5:-161))*({a:1.2,b:1.375,c:1.55,d:1.725}[e.act]||1.375);
+ if(e.goal==='gain')kcal+=Math.min(300,kcal*.1);else if(e.goal==='lose')kcal-=Math.min(500,kcal*.15);
+ if(e.sex!=='m'){if(e.bf==='most')kcal+=450;else if(e.bf==='some')kcal+=200}
+ kcal=Math.round(kcal/50)*50;const r5=x=>Math.round(x/5)*5;
+ const pmin=r5(kg*(e.goal==='lose'?1.8:1.6)),pmax=r5(kg*(e.goal==='lose'?2.2:2.0)),f=r5(kcal*.3/9);
+ const c=Math.max(50,r5((kcal-(pmin+pmax)/2*4-f*9)/4)),fib=Math.max(25,r5(kcal/1000*14));
+ return{kcal,pmin,pmax,f,c,fib}}
+function estResult(r){if(!r)return `<p class="small muted" style="margin:12px 0 0">Enter your age, height and weight to see your targets.</p>`;
+ const diab=view.su&&view.su.d&&view.su.d.health?view.su.d.health.diabetes:H('diabetes');
+ return `<div class="estbox"><div><b>${r.kcal}</b><small>kcal</small></div><div><b>${r.pmin}–${r.pmax}</b><small>g protein</small></div><div><b>${r.c}</b><small>g carbs</small></div><div><b>${r.f}</b><small>g fat</small></div><div><b>${r.fib}+</b><small>g fibre</small></div></div>
+ <p class="small muted" style="margin:8px 0 0">A starting estimate. Check your weekly average weight after 2–3 weeks and adjust calories by about 150 kcal if it's moving the wrong way.${diab?' With diabetes, check your carb target with your diabetes team.':''}</p>`}
+function renderSetup(){suInit();const su=view.su,D=su.d,st=su.step,steps=suSteps(),idx=steps.indexOf(st);
+ const nav=(next)=>`<div class="sunav">${su.solo?'<button class="ghost" data-a="sucancel">Cancel</button>':idx>0?'<button class="ghost" data-a="suback">Back</button>':''}<button class="big" data-a="sunext">${next||'Next'}</button></div>`;
+ const choice=(on,act,v,title,sub,k)=>`<button class="choice ${on?'on':''}" data-a="${act}" data-v="${v}"${k?` data-k="${k}"`:''}><b>${title}</b>${sub?`<span>${sub}</span>`:''}</button>`;
+ let h=su.solo?'':`<p class="small muted" style="text-align:center;margin:0 0 8px">Step ${idx+1} of ${steps.length}</p>`;
+ if(st==='mode')h+=`<div class="card"><h2>Welcome</h2><p class="small">Track your workouts, food and progress. Everything you enter stays on this phone.</p><h3>Which plan would you like?</h3>
+  ${choice(D.mode==='custom','sumode','custom','Build my own plan','Choose your training days and add your own exercises.')}
+  ${choice(D.mode==='glute','sumode','glute','Use the 16-week glute plan','Three glute days and one upper-body day a week, with phases and a lighter week. Written with postpartum recovery in mind.')}
+  ${su.err?`<p class="cerr">${esc(su.err)}</p>`:''}
+  <p class="small muted" style="margin:14px 0 0">Moving from another phone? <button class="linkbtn" data-a="restore">Restore a backup</button></p></div>`+nav();
+ if(st==='start')h+=`<div class="card"><h2>When do you start?</h2><p class="small">Week 1 starts on this Monday. The app follows a 16-week cycle, with measurement and photo check-ins at weeks 4, 8, 12 and 16.</p>
+  <div class="fld"><label>Week 1 starts on</label><input type="date" data-su="start" value="${esc(D.start)}"></div></div>`+nav();
+ if(st==='deload')h+=`<div class="card"><h2>Lighter weeks</h2><p class="small">Every few weeks, a lighter week with fewer sets and easier effort lets tiredness clear, so you come back stronger. Not sure? Pick every 6th week.</p>
+  ${[[6,'Every 6th week','Recommended for most people'],[4,'Every 4th week','Good if sleep is short or life is busy'],[8,'Every 8th week',''],[0,'No, the same every week','You can turn this on later in Settings']].map(o=>choice(+D.deloadEvery===o[0],'sudeload',o[0],o[1],o[2])).join('')}</div>`+nav();
+ if(st==='health')h+=`<div class="card"><h2>A little about you</h2><p class="small">Tick any that apply. They only change the tips and check-in questions you see, and stay on this phone.</p>
+  ${[['postpartum','I had a baby in the last year or two','Adds pelvic floor and bleeding check-ins and postpartum safety tips'],['breastfeeding','I am breastfeeding','Adjusts your food targets and tips'],['diabetes','I have diabetes','Adds carb and blood sugar tips']].map(o=>choice(D.health[o[0]],'suhealth',1,(D.health[o[0]]?'✓ ':'')+o[1],o[2],o[0])).join('')}
+  <p class="small muted" style="margin:8px 0 0">Leave them all unticked if none apply.</p></div>`+nav();
+ if(st==='food'){const E=D.est;const sel=(k,v,t)=>`<button class="${String(E[k])===String(v)?'on':''}" data-a="suest" data-k="${k}" data-v="${v}">${t}</button>`;
+  h+=`<div class="card"><h2>Food targets</h2><p class="small">A few questions and the app estimates your daily calories, protein, carbs and fat. You can change them any time on the Food tab.</p>
+  <h3>Sex</h3><div class="seg">${sel('sex','f','Female')}${sel('sex','m','Male')}</div>
+  <div class="grid3" style="margin-top:10px"><div class="fld"><label>Age</label><input inputmode="numeric" data-est="age" value="${esc(E.age)}"></div><div class="fld"><label>Height (cm)</label><input inputmode="numeric" data-est="height" value="${esc(E.height)}"></div><div class="fld"><label>Weight (kg)</label><input inputmode="decimal" data-est="weight" value="${esc(E.weight)}"></div></div>
+  <h3>How active are you?</h3>${[['a','Mostly sitting','Little exercise'],['b','Lightly active','Desk job and 2–3 workouts a week'],['c','Active','On your feet a lot, or 4–5 workouts a week'],['d','Very active','Physical job and regular training']].map(o=>choice(E.act===o[0],'suest',o[0],o[1],o[2],'act')).join('')}
+  <h3>Your goal</h3><div class="seg">${sel('goal','gain','Build muscle')}${sel('goal','keep','Maintain')}${sel('goal','lose','Lose fat')}</div>
+  ${E.sex!=='m'?`<h3>Breastfeeding?</h3><div class="seg">${sel('bf','no','No')}${sel('bf','some','Some feeds')}${sel('bf','most','Mostly')}</div>`:''}
+  <div id="estres">${estResult(estimate(E))}</div>${su.err?`<p class="cerr">${esc(su.err)}</p>`:''}</div>`+nav(su.solo?'Use these targets':'Finish')+(su.solo?'':`<button class="linkbtn" style="display:block;margin:14px auto 0" data-a="suskip">Skip, I'll set my targets later</button>`)}
+ return h}
+function defaultCustomPlan(){const W=()=>DEFAULT_WARM.slice();return{days:{mon:{type:'lift',title:'Workout A',ex:[],warm:W()},tue:{type:'rest'},wed:{type:'active',title:'Active rest'},thu:{type:'lift',title:'Workout B',ex:[],warm:W()},fri:{type:'rest'},sat:{type:'active',title:'Active rest'},sun:{type:'rest'}}}}
+function suFinish(useEst){const D=view.su.d,S=store.settings;S.mode=D.mode;S.startDate=D.start||isoOf(mondayOf(new Date()));S.health=Object.assign({},D.health);S.lowCarbSkip=false;S.est=Object.assign({},D.est);
+ if(D.mode==='custom'){S.deloadEvery=+D.deloadEvery||0;if(!S.customPlan)S.customPlan=defaultCustomPlan()}
+ const r=useEst?estimate(D.est):null;
+ S.targets=r?{pmin:String(r.pmin),pmax:String(r.pmax),kcal:String(r.kcal),cmin:'',c:String(r.c),f:String(r.f),fib:String(r.fib),carbRange:true}:{pmin:'',pmax:'',kcal:'',cmin:'',c:'',f:'',fib:'',carbRange:true};
+ cacheLocal();applyPlan();const tp=todayPos();view.w=tp.w;view.d=tp.d;view.su=null;view.tab=D.mode==='custom'?'plan':'day';render();window.scrollTo(0,0);
+ toast(D.mode==='custom'?'Now add your exercises':'All set')}
+function handleSetupAction(a,b){const su=view.su;if(!su)return;const D=su.d,steps=suSteps(),i=steps.indexOf(su.step);su.err='';
+ if(a==='sumode')D.mode=b.dataset.v;
+ else if(a==='sudeload')D.deloadEvery=+b.dataset.v;
+ else if(a==='suhealth'){const k=b.dataset.k;D.health[k]=!D.health[k];if(k==='breastfeeding')D.est.bf=D.health[k]?(D.est.bf==='no'?'some':D.est.bf):'no'}
+ else if(a==='suest'){D.est[b.dataset.k]=b.dataset.v}
+ else if(a==='suback'){if(i>0)su.step=steps[i-1];window.scrollTo(0,0)}
+ else if(a==='sucancel'){view.su=null;view.tab='food';render();window.scrollTo(0,0);return}
+ else if(a==='suskip'){suFinish(false);return}
+ else if(a==='sunext'){
+  if(su.step==='mode'&&!D.mode){su.err='Choose a plan to continue.'}
+  else if(su.step==='food'){const r=estimate(D.est);
+   if(su.solo){if(!r){su.err='Enter your age, height and weight first.'}else{const T=store.settings.targets;store.settings.est=Object.assign({},D.est);
+     Object.assign(T,{pmin:String(r.pmin),pmax:String(r.pmax),kcal:String(r.kcal),f:String(r.f),fib:String(r.fib),c:String(r.c),carbRange:true});if(num(T.cmin)!=null&&num(T.cmin)>=r.c)T.cmin='';
+     cacheLocal();view.su=null;view.tab='food';render();window.scrollTo(0,0);toast('Targets updated');return}}
+   else{suFinish(!!r);return}}
+  else if(i<steps.length-1){su.step=steps[i+1];window.scrollTo(0,0)}}
+ render()}
+
+/* ================= PLAN BUILDER (own plan) ================= */
+const EXTRA_LIB=[
+ {name:"Lat pulldown",sets:3,reps:"8–12",unit:'kg',restS:90,cue:"Pull your elbows down towards your back pockets. Chest up, no swinging."},
+ {name:"Seated cable row",sets:3,reps:"8–12",unit:'kg',restS:90,cue:"Sit tall, pull your elbows back and squeeze your shoulder blades together."},
+ {name:"Dumbbell bench press",sets:3,reps:"8–12",unit:'kg',restS:120,main:1,cue:"Feet planted and shoulder blades pulled back. Lower to your chest with control."},
+ {name:"Shoulder press",sets:3,reps:"8–12",unit:'kg',restS:90,cue:"Ribs down and press straight up without leaning back."},
+ {name:"Lateral raise",sets:3,reps:"12–20",unit:'kg',restS:60,cue:"Lift out to the sides to shoulder height with a slight bend in your elbows."},
+ {name:"Biceps curl",sets:3,reps:"10–15",unit:'kg',restS:60,cue:"Elbows by your sides, no swinging."},
+ {name:"Triceps pushdown",sets:3,reps:"10–15",unit:'kg',restS:60,cue:"Elbows pinned to your sides, straighten your arms fully."},
+ {name:"Leg press",sets:3,reps:"8–12",unit:'kg',restS:120,main:1,cue:"Lower until your hips are about to tuck under, then push through your whole foot. Feet higher on the platform works your glutes more."},
+ {name:"Leg extension",sets:3,reps:"10–15",unit:'kg',restS:60,cue:"Pause briefly at the top and lower slowly."},
+ {name:"Goblet squat",sets:3,reps:"8–12",unit:'kg',restS:90,cue:"Hold the weight at your chest and sit down between your hips, knees out over your toes."},
+ {name:"Reverse lunge",sets:3,reps:"8–12",unit:'kg',restS:90,per:1,cue:"Step back into a long lunge, lean your chest slightly forward and drive up through your front heel."},
+ {name:"Frog pumps",sets:2,reps:"20–30",unit:'bw',restS:60,cue:"Soles of your feet together, knees out. Squeeze hard at the top."},
+ {name:"Kas glute bridge",sets:3,reps:"12–15",unit:'kg',restS:60,cue:"Move only through the top third of the range and squeeze at the top. Don't lock out."},
+ {name:"Hip airplanes",sets:2,reps:"5",unit:'bw',restS:60,per:1,cue:"Stand on one leg, hinge forward and slowly rotate your hips open and closed. Hold something for balance."},
+ {name:"Plank",sets:3,reps:"20–40",unit:'sec',restS:60,cue:"Squeeze your glutes, ribs down, and keep breathing."},
+ {name:"Dead bug",sets:2,reps:"6–10",unit:'bw',restS:60,per:1,cue:"Keep your lower back gently pressed down. Reach slowly with a long exhale."},
+ {name:"Push-up",sets:3,reps:"5–12",unit:'bw',restS:90,cue:"Body in one straight line. Hands on a bench makes it easier."}];
+let _lib=null;
+function LIB(){if(_lib)return _lib;const seen=new Set(),out=[];const add=x=>{const k=x.name.toLowerCase();if(seen.has(k))return;seen.add(k);out.push(x)};
+ DAYS.forEach(d=>(PLAN_GLUTE[d].ex||[]).forEach(e0=>{const e=e0.v2?Object.assign({},e0,e0.v2):e0;if(e.ladder||!['kg','bw','sec'].includes(e.unit)||e.kind==='skill')return;
+  const r0=e.restS||90;add({name:e.name,sets:e.sets,reps:e.reps,unit:e.unit,restS:r0<=75?60:r0<=105?90:r0<=140?120:180,per:e.per?1:0,main:e.main?1:0,cue:e.cue||'',variants:e.variants?e.variants.slice():[]})}));
+ EXTRA_LIB.forEach(x=>add(Object.assign({per:0,main:0,cue:'',variants:[]},x)));return _lib=out.sort((a,b)=>a.name.localeCompare(b.name))}
+function cpDay(d){const S=store.settings;if(!S.customPlan)S.customPlan=defaultCustomPlan();const cp=S.customPlan;cp.days=cp.days||{};return cp.days[d]||(cp.days[d]={type:'rest'})}
+function savePlan(){cacheLocal();applyPlan()}
+function exSummary(x){return `${x.sets||3} × ${x.reps||'8–12'}${x.per?' per side':''}, ${{kg:'weight and reps',bw:'reps only',sec:'seconds'}[x.unit||'kg']}, rest ${restLabel(x.restS)}${x.main?', main lift':''}`}
+function deloadSeg(){const n=+store.settings.deloadEvery||0;const b=(v,t)=>`<button class="${n===v?'on':''}" data-a="pbdeload" data-v="${v}">${t}</button>`;
+ return `<div class="seg">${b(0,'Off')}${b(4,'Every 4th')}${b(6,'Every 6th')}${b(8,'Every 8th')}</div><p class="small muted" style="margin:8px 0 0">A lighter week has about 60% of your sets and easier effort.</p>`}
+function exLogged(id){for(const k in store.days){const o=store.days[k];if(o&&o.ex&&loggedSets(o.ex[id]).length)return true}return false}
+function renderPlanBuilder(){if(view.pbEdit)return renderExEditor();
+ let h=`<div class="card"><p class="small" style="margin:0">Set up your week. It repeats every week, so changes apply to your sessions from now on. Sets you've already logged are kept.</p></div>`;
+ DAYS.forEach((d,i)=>{const s=cpDay(d),ty=s.type||'rest';const tb=(v,t)=>`<button class="${ty===v?'on':''}" data-a="pbtype" data-day="${d}" data-v="${v}">${t}</button>`;
+  h+=`<div class="card" id="pb-${d}"><h2>${DAYNAMES[i]}</h2><div class="seg">${tb('lift','Training')}${tb('active','Active rest')}${tb('rest','Rest')}</div>`;
+  if(ty!=='rest')h+=`<div class="fld" style="margin-top:10px"><label>Name</label><input data-pbd="${d}.title" value="${esc(s.title||'')}" placeholder="${ty==='lift'?'e.g. Legs and glutes':'e.g. Walk and yoga'}"></div>`;
+  if(ty==='lift'){const L=(s.ex||[]).map((x,k)=>({x,k})).filter(o=>!o.x.retired);
+   h+=L.length?L.map(({x,k},n)=>`<div class="pbrow"><div class="pbt"><b>${esc(x.name)}</b><small>${esc(exSummary(x))}</small></div><div class="pbb"><button class="xbtn" data-a="pbmove" data-day="${d}" data-k="${k}" data-v="-1" ${n===0?'disabled':''} aria-label="Move up">↑</button><button class="xbtn" data-a="pbmove" data-day="${d}" data-k="${k}" data-v="1" ${n===L.length-1?'disabled':''} aria-label="Move down">↓</button><button class="xbtn" data-a="pbedit" data-day="${d}" data-k="${k}" aria-label="Edit ${esc(x.name)}">✎</button></div></div>`).join(''):`<p class="small muted" style="margin:10px 0 0">No exercises yet.</p>`;
+   h+=`<button class="addf" style="margin-top:12px" data-a="pbadd" data-day="${d}">+ Add exercise</button>
+   <details style="margin-top:8px"><summary class="more">Warm-up</summary><p class="small muted" style="margin:6px 0">One step per line. They show as a checklist before the session.</p><textarea class="note" data-pbd="${d}.warm" rows="7">${esc((s.warm&&s.warm.length?s.warm:DEFAULT_WARM).join('\n'))}</textarea></details>`}
+  h+=`</div>`});
+ h+=`<div class="card"><h2>Lighter weeks</h2>${deloadSeg()}</div><button class="big" data-a="pbdone">Done</button>`;
+ return h}
+function renderExEditor(){const E=view.pbEdit,x=E.x,isNew=E.k==null;
+ const seg=(f,v,t)=>`<button class="${String(x[f])===String(v)?'on':''}" data-a="pbset" data-f="${f}" data-v="${v}">${t}</button>`;
+ let h=`<div class="card"><h2>${isNew?'Add exercise':'Edit exercise'}</h2><p class="small muted" style="margin:0">${esc(DAYNAMES[DAYS.indexOf(E.day)])}</p>`;
+ if(isNew)h+=`<details style="margin-top:10px" ${E.libOpen!==false?'open':''}><summary class="more">Pick a common exercise</summary><div class="pblib">${LIB().map((l,i)=>`<button data-a="pblib" data-k="${i}">${esc(l.name)}</button>`).join('')}</div><p class="small muted" style="margin:8px 0 0">Or type your own below.</p></details>`;
+ h+=`<div class="fld" style="margin-top:10px"><label>Exercise name</label><input data-pbf="name" value="${esc(x.name||'')}" placeholder="e.g. Hip thrust"></div>
+ <div class="grid2"><div class="fld"><label>Sets</label><input inputmode="numeric" data-pbf="sets" value="${esc(x.sets||'')}"></div><div class="fld"><label>${x.unit==='sec'?'Seconds':'Reps'}</label><input data-pbf="reps" value="${esc(x.reps||'')}" placeholder="${x.unit==='sec'?'e.g. 20–40':'e.g. 8–12'}"></div></div>
+ <h3>What you log</h3><div class="seg">${seg('unit','kg','Weight + reps')}${seg('unit','bw','Reps only')}${seg('unit','sec','Seconds')}</div>
+ <h3>Rest between sets</h3><div class="seg">${seg('restS',60,'60 s')}${seg('restS',90,'90 s')}${seg('restS',120,'2 min')}${seg('restS',180,'3 min')}</div>
+ <h3>Per side (left and right)?</h3><div class="seg">${seg('per',0,'No')}${seg('per',1,'Yes')}</div>
+ <h3>Main lift?</h3><div class="seg">${seg('main',0,'No')}${seg('main',1,'Yes')}</div><p class="small muted" style="margin:6px 0 0">Main lifts get ramp-up sets, keep all their sets on tired days and show on the Progress tab.</p>
+ <div class="fld" style="margin-top:10px"><label>Variations (optional, separated by commas)</label><input data-pbf="variants" value="${esc(Array.isArray(x.variants)?x.variants.join(', '):x.variants||'')}" placeholder="e.g. Machine, Dumbbell, Smith"></div>
+ <div class="fld"><label>Technique note (optional)</label><textarea class="note" data-pbf="cue" rows="3">${esc(x.cue||'')}</textarea></div>
+ ${E.err?`<p class="cerr" id="pberr">${esc(E.err)}</p>`:''}
+ <button class="big" data-a="pbsave">Save exercise</button><button class="ghost" style="width:100%;margin-top:10px;border-color:var(--cyan);color:var(--cyan)" data-a="pbcancel">Cancel</button>
+ ${isNew?'':`<button class="ghost" style="width:100%;margin-top:10px" data-a="pbdel">Remove from plan</button>`}</div>`;
+ return h}
+function handlePlanAction(a,b){const d=b.dataset.day;
+ if(a==='editplan'){view.tab='plan';view.pbEdit=null;render();window.scrollTo(0,0);return}
+ if(a==='pbdeload'){store.settings.deloadEvery=+b.dataset.v;cacheLocal();render();return}
+ if(a==='pbdone'){view.pbEdit=null;view.tab='day';render();window.scrollTo(0,0);return}
+ if(a==='pbtype'){const s=cpDay(d);s.type=b.dataset.v;if(s.type==='lift'){s.ex=s.ex||[];if(!s.title)s.title='Workout';if(!s.warm)s.warm=DEFAULT_WARM.slice()}if(s.type==='active'&&!s.title)s.title='Active rest';savePlan();render();return}
+ if(a==='pbadd'){view.pbEdit={day:d,k:null,x:{name:'',sets:3,reps:'8–12',unit:'kg',restS:90,per:0,main:0,cue:'',variants:''}};render();window.scrollTo(0,0);return}
+ if(a==='pbedit'){const x=cpDay(d).ex[+b.dataset.k];view.pbEdit={day:d,k:+b.dataset.k,x:Object.assign({},x,{per:x.per?1:0,main:x.main?1:0,variants:(x.variants||[]).join(', ')})};render();window.scrollTo(0,0);return}
+ if(a==='pbmove'){const list=cpDay(d).ex,k=+b.dataset.k,dir=+b.dataset.v;const vis=list.map((x,i)=>i).filter(i=>!list[i].retired);const p=vis.indexOf(k),q=vis[p+dir];
+  if(q!=null){[list[k],list[q]]=[list[q],list[k]];savePlan();render()}return}
+ const E=view.pbEdit;if(!E)return;
+ if(a==='pblib'){const l=LIB()[+b.dataset.k];Object.assign(E.x,JSON.parse(JSON.stringify(l)),{variants:(l.variants||[]).join(', ')});E.libOpen=false;E.err='';render();return}
+ if(a==='pbset'){const f=b.dataset.f,v=b.dataset.v;E.x[f]=f==='unit'?v:+v;if(f==='unit'&&v==='sec'&&/^\d+–\d+$/.test(E.x.reps||'')&&rng(E.x.reps)[1]<20)E.x.reps='20–40';render();return}
+ if(a==='pbcancel'){view.pbEdit=null;render();const el=document.getElementById('pb-'+E.day);if(el)el.scrollIntoView({block:'start'});return}
+ if(a==='pbsave'){const x=E.x;if(!(x.name||'').trim()){E.err='Give the exercise a name.';render();const e=document.getElementById('pberr');if(e)e.scrollIntoView({block:'center'});return}
+  const clean={name:x.name.trim(),sets:Math.max(1,Math.min(10,Math.round(num(x.sets)||3))),reps:(x.reps||'').trim()||(x.unit==='sec'?'20–40':'8–12'),unit:x.unit||'kg',restS:+x.restS||90,per:x.per?1:0,main:x.main?1:0,cue:(x.cue||'').trim(),variants:String(x.variants||'').split(',').map(v=>v.trim()).filter(Boolean)};
+  const s=cpDay(E.day);s.ex=s.ex||[];if(E.k==null)s.ex.push(Object.assign({id:'x'+newId()},clean));else s.ex[E.k]=Object.assign({},s.ex[E.k],clean,{retired:0});
+  savePlan();view.pbEdit=null;render();const el=document.getElementById('pb-'+E.day);if(el)el.scrollIntoView({block:'start'});toast(E.k==null?'Exercise added':'Exercise saved');return}
+ if(a==='pbdel'){const s=cpDay(E.day),x=s.ex[E.k];if(!x)return;if(exLogged(x.id))x.retired=1;else s.ex.splice(E.k,1);
+  savePlan();view.pbEdit=null;render();const el=document.getElementById('pb-'+E.day);if(el)el.scrollIntoView({block:'start'});toast('Removed. Sets you already logged are kept.');return}}
+function settingsPlanCards(){const h=store.settings.health||{};const tg=(k,t)=>`<button class="${h[k]?'on':''}" data-a="hl" data-k="${k}">${h[k]?'✓ ':''}${t}</button>`;
+ return `<div class="card"><h2>Your plan</h2>${isCustom()?`<p class="small" style="margin:0">Your own plan: ${TRAIN.length} training ${TRAIN.length===1?'day':'days'} a week.</p><button class="big" data-a="editplan">Edit my plan</button><h3>Lighter weeks</h3>${deloadSeg()}`:`<p class="small" style="margin:0">The 16-week glute plan.</p>`}</div>
+ <div class="card"><h2>Health check-ins</h2><p class="small muted" style="margin:0 0 8px">These change which tips and check-in questions you see.</p><div class="seg">${tg('postpartum','Postpartum')}${tg('breastfeeding','Breastfeeding')}${tg('diabetes','Diabetes')}</div></div>`}
+
 /* ================= MAIN RENDER ================= */
 function render(){
  snapOpen();
  renderHeader();
  const m=document.getElementById('main');
- m.innerHTML=view.tab==='day'?renderDay():view.tab==='food'?renderFood():view.tab==='progress'?renderProgress():view.tab==='guide'?renderGuide():renderSettings();
+ document.body.classList.toggle('nonav',view.tab==='setup');
+ m.innerHTML=view.tab==='setup'?renderSetup():view.tab==='plan'?renderPlanBuilder():view.tab==='day'?renderDay():view.tab==='food'?renderFood():view.tab==='progress'?renderProgress():view.tab==='guide'?renderGuide():renderSettings();
  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view.tab));
 }
 
 /* ================= EVENTS ================= */
 document.addEventListener('input',ev=>{
  const t=ev.target;const {w,d}=view,dk=DAYS[d];
+ if(t.dataset.su&&view.su){view.su.d[t.dataset.su]=t.value;return}
+ if(t.dataset.est&&view.su){view.su.d.est[t.dataset.est]=t.value;const r=document.getElementById('estres');if(r)r.innerHTML=estResult(estimate(view.su.d.est));return}
+ if(t.dataset.pbf&&view.pbEdit){view.pbEdit.x[t.dataset.pbf]=t.value;return}
+ if(t.dataset.pbd){const [dd,f]=t.dataset.pbd.split('.');const s=cpDay(dd);if(f==='warm')s.warm=t.value.split('\n').map(x=>x.trim()).filter(Boolean);else s[f]=t.value;savePlan();return}
  if(t.dataset.f){mutDay(w,dk,o=>setPath(o,t.dataset.f,t.value));{const wv=t.parentElement&&t.parentElement.querySelector('.was');const mm=t.dataset.f.match(/^ex\.([^.]+)\.sets\.\d+\.(\w+)$/);if(wv&&mm){const ex=findEx(dk,mm[1]);if(ex){const ee=effectiveEx(ex,(getDay(w,dk).ex||{})[ex.id],w,dk);wv.className='was'+wasCls(ee,mm[2],wv.dataset.was,t.value)}}}if(t.dataset.steps){const n=t.parentElement.querySelector('.stepnote');if(n)n.textContent=stepsNote(t.value)}const sec=t.closest('.ex');if(sec)updateCount(sec,t.dataset.f);
-  const mm=t.dataset.f.match(/^ex\.([^.]+)\.sets\.0\.kg$/);if(mm&&WU[mm[1]]&&sec){const box=sec.querySelector('[data-wu]');const ex=findEx(dk,mm[1]);if(box&&ex){const tmp=document.createElement('div');tmp.innerHTML=renderWarmup(ex,w,dk,(getDay(w,dk).ex||{})[mm[1]]||{});box.replaceWith(tmp.firstElementChild)}}}
+  const mm=t.dataset.f.match(/^ex\.([^.]+)\.sets\.0\.kg$/);if(mm&&sec){const box=sec.querySelector('[data-wu]');const ex=findEx(dk,mm[1]);if(box&&ex&&wuPlan(ex)){const tmp=document.createElement('div');tmp.innerHTML=renderWarmup(ex,w,dk,(getDay(w,dk).ex||{})[mm[1]]||{});box.replaceWith(tmp.firstElementChild)}}}
 });
 document.addEventListener('change',async ev=>{
  const t=ev.target;const {w,d}=view,dk=DAYS[d];
@@ -1671,6 +1889,10 @@ function updateCount(sec,f){const m=f.match(/^ex\.([^.]+)\./);if(!m)return;const
  if(el&&ex.kind!=='skill'){el.textContent=n+'/'+r.s;el.classList.toggle('ok',n>=r.s)}}
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const {w,d}=view,dk=DAYS[d];
+ if(a.startsWith('su')&&a!=='sndtest'){handleSetupAction(a,b);return}
+ if(a.startsWith('pb')||a==='editplan'){handlePlanAction(a,b);return}
+ if(a==='hl'){const S=store.settings;S.health=S.health||{};S.health[b.dataset.k]=!S.health[b.dataset.k];cacheLocal();render();return}
+ if(a==='estopen'){view.su={step:'food',solo:true,d:{est:estDefaults()}};view.tab='setup';render();window.scrollTo(0,0);return}
  if((a==='sheetclose'||a==='stab'||a[0]==='f')&&a!=='foodcsv'){handleFoodAction(a,b);return}
  if(a==='ghostcam'||a.startsWith('gc')){handleCamAction(a,b);return}
  if(a==='tab'){view.tab=b.dataset.v;render();window.scrollTo(0,0)}
@@ -1887,6 +2109,7 @@ function restore(file){const r=new FileReader();r.onload=async()=>{try{const j=J
  if(j.food)Object.assign(store.food,j.food);if(j.myFoods)store.myFoods=j.myFoods;if(j.meals)store.meals=j.meals;if(j.recent)store.recent=j.recent;initFoodStore();
  for(const id in store.days){const o=store.days[id];const ph=o.meas&&o.meas.photos;if(ph)for(const a in ph){if(ph[a]&&!ph[a].pid)delete ph[a]}}
  try{migratePlan2()}catch(e){}
+ if(!store.settings.mode){HAD_DATA=true;ensureMode()}applyPlan();if(view.tab==='setup'){view.su=null;const tp=todayPos();view.w=tp.w;view.d=tp.d;view.tab='day'}
  if(j.photos)for(const k in j.photos){try{const b=await (await fetch(j.photos[k])).blob();await idbPut(k,b)}catch(e){}}
  cacheLocal();await loadPhotos();render();toast('Backup restored')}catch(e){toast('That file is not a tracker backup')}};r.readAsText(file)}
 
@@ -1896,6 +2119,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 let lastDayKey=new Date().toDateString();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const k=new Date().toDateString();if(k!==lastDayKey){lastDayKey=k;Object.assign(view,todayPos());view.fdate=isoToday();if(!sheet.open)render()}}});
 try{if(migratePlan2())cacheLocal()}catch(e){}
+ensureMode();applyPlan();
+if(!store.settings.mode){view.tab='setup'}else{const tp=todayPos();view.w=tp.w;view.d=tp.d}
 loadPhotos();
 render();
 </script>
