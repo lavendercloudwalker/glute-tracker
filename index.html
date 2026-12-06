@@ -517,7 +517,7 @@ const PLAN_GLUTE={
     v2:{sets:2,variants:["Leg press, feet high and wide","Hack squat","Smith squat","Belt squat","Leg press"],cue:"Glute focus: on the leg press, put your feet high and wide on the platform with toes slightly out, and lower until your hips are about to tuck under. On other machines, sit back and go as deep as you can control. Push through your heels."}},
    {id:'lc',v:1,name:"Seated leg curl",sets:2,reps:"10–15",kind:'fixed',rir:"1–2",rest:"90 s",restS:90,unit:'kg',cue:"Control the return. Keep your hips planted."},
    {id:'abA',name:"Hip abduction",alt:'abC',variants:["Seated machine","Cable","Side-lying"],sets:2,reps:"15–25",kind:'iso',rir:"0–2",rest:"60–90 s",restS:75,unit:'kg',cue:"Controlled range, no bouncing."},
-   {id:'dbug',name:"Dead bug with long exhale",ladder:'dbug',sets:2,reps:"6–8",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'bw',cue:"Exhale through the hard part. No doming or pressure symptoms. Progress lever length before load."}
+   {id:'dbug',dc:1,name:"Dead bug with long exhale",ladder:'dbug',sets:2,reps:"6–8",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'bw',cue:"Exhale through the hard part. No doming or pressure symptoms. Progress lever length before load."}
   ]},
  tue:{type:'lift',title:"Calisthenics",sub:"Upper body with your husband. Handstand, pull-up, push-up, rows, shoulders and core.",
   walk:"Normal activity plus an optional post-meal walk.",
@@ -529,9 +529,9 @@ const PLAN_GLUTE={
    {id:'row',name:"Inverted row",variants:["TRX","Rings","Bar","Chest-supported cable row"],sets:3,reps:"8–12",kind:'comp',rest:"90–120 s",restS:105,unit:'kg',kgLabel:'kg (if any)',cue:"Body rigid. Pull your chest to the handles and control the lowering. Progress by lowering the body angle or elevating feet."},
    {id:'push',name:"Push-up progression",ladder:'push',sets:4,reps:"5–12",kind:'comp',rest:"2 min",restS:120,unit:'bw',main:1,cue:"Whole body moves as one unit. Elbows about 30–45° from the torso. Lower the incline after 4 × 12 clean reps."},
    {id:'pike',name:"Pike push-up",ladder:'pike',repsFromLevel:1,variants:["Pike push-ups","Dumbbell press","Machine press"],pressAlt:1,sets:2,optAfterF:1,reps:"5–8",kind:'comp',rest:"90–120 s",restS:105,unit:'bw',cue:"Overhead pushing strength for your handstand, which push-ups (a forward push) don't train. Head travels forward and down so your head and hands make a triangle; elbows track back at about 45°. Stop 1–2 reps short. If wrists or shoulders complain, use the dumbbell or machine press instead."},
-   {id:'splank',name:"Side plank",sets:2,reps:"20–40 s",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'sec',cue:"Long line, breathe normally. Short lever, then full, then loaded."},
-   {id:'pal',name:"Pallof press",sets:2,reps:"8–12",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'kg',cue:"Resist rotation. Exhale as the arms extend."},
-   {id:'carry',name:"Suitcase carry",sets:2,reps:"20–40 m",per:"per side",kind:'core',rest:"60 s",restS:60,unit:'carry',cue:"Stay tall. Don't lean toward or away from the load."}
+   {id:'splank',dc:1,name:"Side plank",sets:2,reps:"20–40 s",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'sec',cue:"Long line, breathe normally. Short lever, then full, then loaded."},
+   {id:'pal',dc:1,name:"Pallof press",sets:2,reps:"8–12",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'kg',cue:"Resist rotation. Exhale as the arms extend."},
+   {id:'carry',dc:1,name:"Suitcase carry",sets:2,reps:"20–40 m",per:"per side",kind:'core',rest:"60 s",restS:60,unit:'carry',cue:"Stay tall. Don't lean toward or away from the load."}
   ]},
  wed:{type:'rest',title:"Walk + yoga",sub:"Recovery. 30–45 min walk at an easy-to-brisk conversational pace, then 20–30 min yoga.",walkMain:"30–45 min",walkSteps:"about 3,000–4,500",yoga:true},
  thu:{type:'lift',title:"Glutes B",sub:"Unilateral + lengthened glute work, plus a small push-up dose.",
@@ -545,7 +545,7 @@ const PLAN_GLUTE={
    {id:'lc2',name:"Leg curl",variants:["Seated","Lying"],sets:2,reps:"10–15",kind:'fixed',rir:"1–2",rest:"90 s",restS:90,unit:'kg',cue:"Controlled lowering. No hip lifting."},
    {id:'calf',name:"Calf raise",optional:1,sets:2,reps:"8–15",kind:'fixed',rir:"1–2",rest:"60–90 s",restS:75,unit:'kg',cue:"Full comfortable range. First thing to skip on poor-recovery weeks."},
    {id:'pum',name:"Push-up micro-dose",ladder:'push',sets:2,reps:"5–10",kind:'fixed',rir:"2",rest:"90 s",restS:90,unit:'bw',cue:"Same level and technique as Tuesday. Stop well before fatigue."},
-   {id:'core',name:"Core stability",variants:["Pallof press","Bird dog"],sets:2,reps:"8–10",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'kg',kgLabel:'kg (if any)',cue:"Smooth breathing. No pelvic pressure or abdominal doming."}
+   {id:'core',dc:1,name:"Core stability",variants:["Pallof press","Bird dog"],sets:2,reps:"8–10",per:"per side",kind:'core',rest:"45–60 s",restS:50,unit:'kg',kgLabel:'kg (if any)',cue:"Smooth breathing. No pelvic pressure or abdominal doming."}
   ]},
  fri:{type:'lift',title:"Glutes C",sub:"Glute volume + a skill micro-dose.",
   walk:"Optional gentle walk only. Don't turn it into cardio training.",
@@ -558,7 +558,7 @@ const PLAN_GLUTE={
    {id:'abC',name:"Hip abduction",alt:'abA',variants:["Seated machine","Cable","Side-lying"],sets:2,reps:"15–25",kind:'iso',rir:"0–1",rest:"60–90 s",restS:75,unit:'kg',cue:"Controlled range. Pause briefly if it helps. Hard but technically clean."},
    {id:'kb',name:"Cable kickback",optional:1,skipF:1,v2:{optional:0},sets:2,reps:"12–20",per:"per leg",kind:'iso',rir:"0–2",rest:"60–90 s",restS:75,unit:'kg',cue:"Pelvis square. Move through the hip, not the lumbar spine."},
    {id:'pull2',name:"Pull micro-dose",ladder:'pull',variants:["Assisted pull-up","Lat pulldown"],sets:2,reps:"6–10",kind:'fixed',rir:"2",rest:"2 min",restS:120,unit:'kg',kgLabel:'kg / assist',assist:1,cue:"Same pattern as Tuesday. Stop fresh. Reduce assistance only when Tuesday is also progressing."},
-   {id:'cc',name:"Core or carry",optional:1,variants:["Side plank","Pallof press","Suitcase carry"],sets:2,reps:"20–40 s or 20–40 m",per:"per side",kind:'core',rest:"60 s",restS:60,unit:'val',valLabel:'s / m / reps',cue:"No symptoms. Optional if time and recovery are good."}
+   {id:'cc',dc:1,name:"Core or carry",optional:1,variants:["Side plank","Pallof press","Suitcase carry"],sets:2,reps:"20–40 s or 20–40 m",per:"per side",kind:'core',rest:"60 s",restS:60,unit:'val',valLabel:'s / m / reps',cue:"No symptoms. Optional if time and recovery are good."}
   ]},
  sat:{type:'rest',title:"Relaxed walk",sub:"30–60 min relaxed walk. Optional restorative yoga. Finish feeling better, not tired.",walkMain:"30–60 min",walkSteps:"about 3,000–6,000",yoga:'opt'},
  sun:{type:'rest',title:"Rest day",sub:"Full rest, or a family walk with some gentle flexibility. Choose based on how you feel.",walkMain:"optional",yoga:'opt'}
@@ -566,6 +566,15 @@ const PLAN_GLUTE={
 let PLAN=PLAN_GLUTE;
 // Hip mobility warm-up (from 25 Nov 2026). Earlier sessions keep the warm-up list they were ticked against.
 const MOBILITY_FROM='2026-11-25';
+// Deep core routine (from 3 Dec 2026) replaces the separate core exercises on Mon, Tue, Thu and Fri
+const DEEPCORE_FROM='2026-12-03',DEEPCORE_DAYS=['mon','tue','thu','fri'];
+const DEEPCORE=["360° breathing: lie on your back, knees bent. Breathe into your ribs and back, then exhale slowly and let your lower belly draw in and up. 5 breaths",
+ "Stomach vacuums on all fours: breathe out fully, pull your belly button in towards your spine and hold with small breaths. 3–5 × 10–20 s",
+ "Dead bug: lower back gently pressed down, long exhale as you reach. 2 × 6–8 per side",
+ "Bird dog: reach the opposite arm and leg, hold 3 s, hips level. 2 × 6 per side",
+ "Side plank from your knees or feet, body in one line. 2 × 20–30 s per side",
+ "Pallof press with a cable or band at chest height: press out and resist the twist. 2 × 10 per side"];
+function deepCoreOn(w,dk){return !isCustom()&&DEEPCORE_DAYS.includes(dk)&&dateOf(w,DAYS.indexOf(dk))>=parseDate(DEEPCORE_FROM)}
 const HIP_WARM=["Half-kneeling hip flexor rocks: tuck your tailbone, squeeze the back glute, reach that arm up and rock forward 8 times, then hold 20 s. Both sides","90/90 hip switches ×8–10","Hip airplanes 2 × 5 per side, holding something for balance","10 glute bridges with a 3 s squeeze at the top"];
 PLAN_GLUTE.mon.warmNew=["3 min easy bike",...HIP_WARM,"5–8 reps each: bodyweight squat, hip hinge, reverse lunge","Hip thrust ramp-up sets (weights shown on the hip thrust card)","RDL and squat pattern ramp-up sets (shown on their cards)"];
 PLAN_GLUTE.thu.warmNew=["3 min easy bike",...HIP_WARM,"5–6 unweighted reverse lunges per side and 5–8 hip hinges","Lunge or split squat ramp-up sets per side (shown on its card)","1 easy practice set for the hip extension"];
@@ -681,7 +690,7 @@ function isPressVar(e){return /press/i.test((e&&e.variant)||'')}
 // The plan changed on 3 Nov 2026 (more glute work, less quad work). Earlier sessions keep the plan they were done with.
 const PLAN2_FROM='2026-11-03';
 function isV2(w,d){return dateOf(w,DAYS.indexOf(d))>=parseDate(PLAN2_FROM)}
-function exVisible(ex,w,d,o){if(ex.retired)return !!(o&&o.ex&&loggedSets(o.ex[ex.id]).length);if(!ex.v)return true;if(o&&o.ex&&loggedSets(o.ex[ex.id]).length)return true;return ex.v===2?isV2(w,d):!isV2(w,d)}
+function exVisible(ex,w,d,o){if(ex.retired||(ex.dc&&deepCoreOn(w,d)))return !!(o&&o.ex&&loggedSets(o.ex[ex.id]).length);if(!ex.v)return true;if(o&&o.ex&&loggedSets(o.ex[ex.id]).length)return true;return ex.v===2?isV2(w,d):!isV2(w,d)}
 function dayExList(w,d,o){const p=PLAN[d];if(!p||!p.ex)return[];o=o||getDay(w,d);return p.ex.filter(ex=>exVisible(ex,w,d,o))}
 // Sessions logged before the change keep the default variant they were shown (the first choice changed for some exercises)
 const OLD_DEFAULT_VARIANT={sq:'Hack squat',bss:'Bulgarian split squat'};
@@ -1348,6 +1357,7 @@ function renderDay(){
   h+=renderChecklist(w,dk,o,'warm','Warm-up',warmFor(p,w,dk),light!=='red','Fuel: some protein and carbs 1–3 h before. Warm-up sets are not logged.');
   {const L=dayExList(w,dk,o);if(!L.length&&isCustom())h+=`<div class="card"><h2>No exercises yet</h2><p class="small">Add your exercises for ${esc(DAYNAMES[d])} in your plan.</p><button class="big" data-a="editplan">Edit my plan</button></div>`;
    L.forEach(ex=>h+=renderEx(w,dk,o,ex,light))}
+  if(deepCoreOn(w,dk)&&light!=='red')h+=renderChecklist(w,dk,o,'core','Deep core (6–8 min)',DEEPCORE,true,'Gentle and slow. If your stomach domes into a ridge down the middle, make that exercise easier. Easy? Add 5 s to holds or 2 reps each week.');
   h+=renderChecklist(w,dk,o,'cool','Cool-down',p.cool,false);
  }else{
   h+=renderRest(w,dk,o,p);
@@ -1681,6 +1691,7 @@ function renderGuide(){
   <li>Poor sleep: keep the main lifts, reduce accessory volume and use about 3 RIR.</li>
   <li>Walking supports recovery and metabolic health. HIIT is optional and not required for glute growth.</li>
   <li>Judge progress by measurements, photos, strength and symptoms over months, not soreness or burn.</li></ul></div>
+ <div class="card"><h2>Deep core</h2><p>A 6–8 minute routine at the end of Monday, Tuesday, Thursday and Friday: breathing, stomach vacuums, dead bugs, bird dogs, side planks and Pallof presses. It trains the deep layer that holds your stomach in, without heavy oblique work. Your waist mostly reflects body fat and how well that deep layer holds, so check your waist measurement at each checkpoint.</p></div>
  <div class="card"><h2>Symptoms and safety</h2><ul>${safetyItems()}</ul></div>
  ${fuelCard()}
  <div class="card"><h2>Progression ladders</h2>${Object.values(LADDERS).map(L=>`<h3>${L.name}</h3><ol style="padding-left:20px;margin:0">${L.levels.map(l=>`<li class="small">${esc(l[0])}: ${esc(l[1])}. Move up when ${esc(l[2].charAt(0).toLowerCase()+l[2].slice(1))}.</li>`).join('')}</ol>`).join('')}<p class="small muted">Advance only when the current level is controlled for at least two sessions.</p></div>
