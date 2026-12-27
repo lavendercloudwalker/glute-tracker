@@ -13,3 +13,9 @@ All data (workouts, measurements, photos) is stored on the phone that uses it. N
 A private period and fertility tracker lives in the `cycle/` folder, at `/glute-tracker/cycle/`. It is a separate Home Screen app with its own data, stored only on the phone. Use **Backup > Copy backup** now and then.
 
 To update it, upload the changed files to `cycle/` and bump `VERSION` in `cycle/sw.js`.
+
+
+## My 12 Week Year
+A 12-week planner and daily ticklist lives in the `12-week/` folder, at `/glute-tracker/12-week/`. It is a separate Home Screen app with its own data, stored only on the phone. Use **Goals > Save a backup** now and then.
+
+To update it, upload the changed files to `12-week/` and bump `VERSION` in `12-week/sw.js`. Keep the `/12-week/` line in the main `sw.js`.

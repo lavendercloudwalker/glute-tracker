@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>My 12 Week Year</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="12 Week Year">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#451a1f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efebe0,#260c11);--ink:light-dark(#4a171d,#f8ece2);--soft:light-dark(#7d5550,#d3aea6);--tile:light-dark(#fffdfa,#3d161c);--tile2:light-dark(#f5eee4,#34121a);--line:light-dark(#dccfc0,#5b2a31);--wine:#521b21;--deep:#351115;--rose:light-dark(#a15c61,#c98389);--gold:#dab871;--goldink:light-dark(#80591a,#e2c17c);--sand:light-dark(#e3dcca,#3a1a1c);--ray:light-dark(#dcd2bd,#532831);--leaf:light-dark(#737861,#9aa585);--petal:light-dark(#682d33,#a5545b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:30px}
+body{margin:0;color:var(--ink);font:500 16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(90deg,#d9cfc0b0 0 1px,transparent 1px 3px,#6e3941a0 3px 10px,transparent 10px 14px,#c9a05ab0 14px 15px,transparent 15px 40px),repeating-linear-gradient(0deg,#d9cfc0b0 0 1px,transparent 1px 3px,#6e3941a0 3px 10px,transparent 10px 14px,#c9a05ab0 14px 15px,transparent 15px 40px),#451a1f}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:21px;font-weight:800;line-height:1.2}h3{font-size:16px;font-weight:800}
+a{color:var(--goldink);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.page{max-width:680px;margin:calc(14px + env(safe-area-inset-top,0px)) auto 0;background:var(--bg);border-radius:30px 30px 0 0;min-height:100vh;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(130px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media(max-width:700px){.page{margin-inline:8px;padding-inline:14px}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;align-items:center;margin-inline:-14px 0}
+.hero svg{display:block;width:100%;height:auto}
+.datecard,.tile{background:linear-gradient(165deg,var(--tile) 35%,var(--tile2));border-radius:24px;box-shadow:inset 0 1px 0 light-dark(#fff,#6b343b),inset 0 -8px 14px -10px light-dark(#c9a398,#1a0709),0 1px 2px #35111526}
+.datecard{padding:18px 16px;min-height:168px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.datecard small{font-size:14px;font-weight:700;color:var(--goldink)}
+.datecard h1{font-size:30px;line-height:1.08;font-weight:800}
+.datecard p{font-size:15px;line-height:1.35;color:var(--soft)}
+.stack>*+*{margin-top:14px}
+.row{display:flex;align-items:center;gap:10px}.row.sp{justify-content:space-between}
+.mut{color:var(--soft);font-size:15px}
+.wine{background:var(--wine);color:#fbf3ea;border-radius:26px;padding:18px;box-shadow:inset 0 0 0 1px #8a4048}
+.wine .mut{color:#e9c9bd}.wine h2{font-size:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;background:var(--wine);color:#fbf3ea;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.wine .btn{background:var(--gold);color:#351115}.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}.wine .btn.ghost{box-shadow:inset 0 0 0 1.5px #a5636a;color:#fbf3ea}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--tile);padding:10px 12px;font-size:16px}textarea{min-height:74px;resize:vertical;display:block}
+label{display:block;font-weight:700;font-size:15px}label>input,label>select,label>textarea{margin-top:5px;font-weight:500}
+.item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;min-height:58px;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item b{display:block;font-weight:700;line-height:1.3}.item span.h{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.item .t{flex:1}.item time{font-size:14px;color:var(--goldink);font-weight:700;flex:none}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--rose);display:grid;place-items:center;color:transparent;transition:background .15s}
+.ck svg{width:16px;height:16px}.on .ck{background:var(--wine);border-color:var(--wine);color:var(--gold)}.on b{opacity:.62}
+:root[data-theme=dark] .on .ck{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .on .ck{background:var(--gold);color:var(--deep);border-color:var(--gold)}}
+.item[disabled]{cursor:default;opacity:.75}
+.bar{height:9px;border-radius:9px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--rose)}.bar.full i{background:var(--gold)}.wine .bar{background:#6f4b35}.wine .bar i{background:var(--gold)}
+</style>
+<main class="page"><div id="view" class="stack"></div><p id="sync" class="mut" role="status" style="margin-top:20px;font-size:14px;text-align:center"></p></main>
+<style>
+.days{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;margin-inline:-10px}
+.days button{min-height:58px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--soft);font-weight:700}
+.days button b{font-size:17px;color:var(--ink)}.days button i{width:20px;height:4px;border-radius:4px;background:var(--sand);overflow:hidden}.days button i u{display:block;height:100%;background:var(--rose)}
+.days [aria-pressed=true]{background:var(--wine);color:#e9c9bd}.days [aria-pressed=true] b{color:#fff}.days [aria-pressed=true] i{background:#6f4b35}.days [aria-pressed=true] i u{background:var(--gold)}
+.days svg{width:20px;height:20px}.days button:disabled{opacity:.25}
+.grp{margin:20px 4px 8px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:6px 14px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px}.chip[aria-pressed=true]{background:var(--wine);color:#fbf3ea;box-shadow:none}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:4px;margin-inline:-4px;scrollbar-width:none}.weeks button{flex:none;width:50px;height:54px;border-radius:17px;display:grid;place-items:center;align-content:center;font-weight:800;font-size:18px;line-height:1.1}.weeks small{font-size:13px;font-weight:700;color:var(--goldink)}.weeks [aria-pressed=true]{background:var(--wine);color:#fff}.weeks [aria-pressed=true] small{color:var(--gold)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sand);border-radius:22px;padding:4px}.seg button{min-height:44px;border-radius:18px;text-align:center;font-weight:800;font-size:15px}.seg [aria-pressed=true]{background:var(--wine);color:#fff}
+.films{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.films i{aspect-ratio:3/4;border-radius:6px;background:#6f4b35}.films i.f{background:var(--gold)}
+.ring{position:relative;display:grid;place-items:center;width:170px;flex:none}.ring svg{width:100%;display:block}.ring div{position:absolute;text-align:center;line-height:1.1}.ring b{font-size:38px;font-weight:800}.ring span{display:block;font-size:14px;color:#e9c9bd}
+.chart{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px}.chart button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}.chart .col{width:100%;flex:1;display:flex;align-items:flex-end;border-radius:8px;background:var(--sand);overflow:hidden}.chart .col i{display:block;width:100%;background:var(--rose)}.chart .g i{background:var(--gold)}.chart [aria-pressed=true]{color:var(--ink)}.chart [aria-pressed=true] .col{outline:2.5px solid var(--wine)}
+.target{position:absolute;inset-inline:0;border-top:2px dashed var(--goldink);pointer-events:none}
+.tac{padding:11px 14px;border-top:1px solid var(--line)}.tac:first-child{border-top:0}.tac .row b{font-weight:700}.tac .bar{margin-top:6px}
+.tile>.row:first-child{border-top:0!important}.pad{padding:16px}.form{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.x{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--soft);margin-right:-10px}.x svg{width:18px;height:18px}
+.quote{font-size:25px;line-height:1.25;font-weight:800;text-align:center;text-wrap:balance}
+ul.plain{margin:0;padding:0;list-style:none}ul.plain li{padding:10px 0;border-top:1px solid var(--line)}ul.plain li:first-child{border:0;padding-top:0}
+#tabs{position:fixed;z-index:5;inset:auto 0 0;color:#fbf3ea;padding:0 max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#622b30}
+#tabs>svg{position:absolute;left:0;bottom:100%;width:100%;height:24px;display:block;margin-bottom:-1px}
+#tabs div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:auto}
+#tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:#f0d9cd}
+#tabs button span{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#64232c;background:linear-gradient(165deg,#fff 30%,#f1e8dd);box-shadow:inset 0 -6px 9px -6px #c9a398}
+#tabs svg.i{width:24px;height:24px}#tabs [aria-current=page]{color:var(--gold)}#tabs [aria-current=page] span{background:linear-gradient(165deg,#f0d79c,#d3ab5c);box-shadow:inset 0 -6px 9px -6px #8a6420}
+#toast{position:fixed;z-index:6;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:#fbf3ea;border-radius:22px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:8px;min-height:48px;width:max-content;max-width:92vw;font-weight:700;font-size:15px;box-shadow:0 4px 18px #0006}#toast[hidden]{display:none}#toast button{color:var(--gold);min-height:40px;padding:0 12px;font-weight:800}
+@media(max-width:360px){.datecard h1{font-size:25px}.ring{width:140px}.ring b{font-size:31px}}
+</style>
+<nav id="tabs" aria-label="Main"><svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C70-4 150 5 215 10S340 3 400 5V24H0Z" fill="#4c1f24"/><path d="M0 18C80 9 160 21 240 18S350 9 400 10V24H0Z" fill="#622b30"/></svg><div></div></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- plan data ---------- */
+const START=new Date(2027,0,4), GOAL=1500, JOBS=12;
+const T=[ // id, name, category, target per week, days (1=Mon), time, part of day, hint
+['calm','Meditation, yoga or breathwork','Health',7,[1,2,3,4,5,6,7],'07:45','Morning','Any length counts'],
+['workout','Workout with progressive overload','Health',4,[1,2,4,5],'08:45','Morning','Add a rep, a second or a harder version'],
+['hand','Handstand practice','Health',4,[1,2,4,5],'','Morning','Part of your workout'],
+['pull','Pull-up progression','Health',4,[1,2,4,5],'','Morning','Part of your workout'],
+['art','Art session','Creative',4,[1,2,4,6],'12:45','Nap time','Just play, it does not have to be good'],
+['food','Protein and calorie targets','Health',7,[1,2,3,4,5,6,7],'16:00','Afternoon','Check in while there is still time to eat'],
+['date','Date night','Relationships',1,[5],'17:00','Afternoon','Decide what you are doing tonight'],
+['dnb','Drum and bass stepping','Creative',3,[1,3,6],'19:00','Evening','15 to 20 minutes, one move at a time'],
+['phone','No social scrolling or TV','Relationships',7,[1,2,3,4,5,6,7],'19:30','Evening','Phone away for the evening'],
+['journal','John Kehoe journaling','Creative',4,[1,2,4,6],'20:35','Evening','Picture the farm'],
+['grat','Evening gratitude','Relationships',7,[1,2,3,4,5,6,7],'21:00','Evening','10 minutes'],
+['kind','One kind thing for myself','Relationships',7,[1,2,3,4,5,6,7],'','Evening','Something you said or did for yourself'],
+['bed','Lights out by 9:30pm','Health',7,[1,2,3,4,5,6,7],'21:15','Evening','Tick it in the morning if you are already in bed']
+].map(([id,n,cat,target,days,time,part,hint])=>({id,n,cat,target,days,time,part,hint}));
+const AUTO=[{id:'video',n:'Film and edit a portfolio video',cat:'Career',target:1},{id:'step',n:'Career steps',cat:'Career',target:3}];
+const W=[ // theme, steps; * marks the portfolio video
+['Set up',['Pick my top 2 UGC niches','Choose a UGC handle and check it is free on TikTok and Instagram','Create my UGC TikTok account','Create my UGC Instagram account','Write a short bio for both accounts','Compare UGC creator courses and pick one (about €50)','Enrol and watch the first lesson','*Film and edit portfolio video 1']],
+['Learn and plan',['Watch the next lessons of the creator course','List 10 dream brands in my niches','Write a shot list for videos 2 to 4','Write the script for video 2 with a Mirror Method hook','Post video 1 on my UGC accounts','*Film and edit portfolio video 2']],
+['Finish course 1',['Finish the creator course and save the certificate','Choose a website platform for my portfolio','Choose a domain name and check it is free','Post video 2','*Film and edit portfolio video 3']],
+['Start course 2',['Compare UGC management courses and pick one (about €50)','Enrol and watch the first lesson','Write my About me text for the website','Write my services text for the website','Post video 3','*Film and edit portfolio video 4']],
+['Build the website',['Watch the next lessons of the management course','Build the homepage','Build the portfolio page and upload videos 1 to 4','Add a contact form','Post video 4','*Film and edit portfolio video 5']],
+['Website live',['Finish the management course and save the certificate','Add videos 5 and 6 to the website','Publish the website','Add the website link to both UGC bios','*Film and edit portfolio video 6']],
+['CV',['Read 10 UGC manager job ads and note the skills and tools they keep asking for','Write a CV summary aimed at UGC manager roles','Add my current social media manager role, with numbers where I can','Add my portfolio link, both course certificates and my languages','*Film and edit portfolio video 7']],
+['Indeed profile',['Finish the CV and save it as a PDF','Ask someone to proofread my CV','Change my Indeed headline to UGC manager','Update my Indeed summary and skills','Upload my CV and add my portfolio link to Indeed','Set job alerts for English-speaking UGC manager roles','*Film and edit portfolio video 8']],
+['Start applying',['Write a cover letter template I can tailor in 10 minutes','Check Indeed and the remote job boards for new roles','Apply to 3 roles and log them under Jobs','*Film and edit portfolio video 9']],
+['Keep applying',['Apply to 3 roles','Follow up on Week 9 applications','Add videos 7 to 9 to the website','*Film and edit portfolio video 10']],
+['Keep applying',['Apply to 3 roles','Follow up on Week 10 applications','Refresh my website and UGC bios','*Film and edit portfolio video 11']],
+['Finish strong',['Apply to 3 roles','Follow up on Week 11 applications','Add videos 10 to 12 so the website shows all 12','*Film and edit portfolio video 12']],
+['Review and celebrate',['Look back at my scores, applications and replies','Celebrate what I achieved','Choose my goals for the next 12 weeks']]];
+const CHECK=[['proud','One thing I am proud of'],['kind','One kind thing to say to myself about this week'],['block','What got in the way, without blame'],['change','One change for next week']];
+const BUDGET=[['jan','January','Week 1, 4 to 10 January'],['feb','February','Week 5, 1 to 7 February'],['mar','March','Week 9, 1 to 7 March']];
+const STATUS=['Applied','Followed up','Interview','Offer','Rejected','No reply'];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const un=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const gap=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o), eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
+const wkOf=d=>Math.floor(gap(START,d)/7)+1, dow=d=>d.getDay()||7;
+const range=w=>{const a=add(START,(w-1)*7),b=add(a,6);return fmt(a,{day:'numeric',...(a.getMonth()!=b.getMonth()&&{month:'long'})})+' to '+fmt(b,{day:'numeric',month:'long'})};
+const now=()=>key(new Date()), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const clampW=w=>Math.min(13,Math.max(1,w));
+const ic={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.6"/>',career:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.5A1.5 1.5 0 0110 4h4a1.5 1.5 0 011.5 1.5v2M3 13h18"/>',score:'<path d="M4 20V13M10 20V8M16 20v-9M21 20V4"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6A4.3 4.3 0 1015.500 15.4M7 11h5.500M7 13.500h5"/>',goals:'<g transform="translate(-8.5 -8.7) scale(.04)" stroke-width="44"><path d="M356 436C378 384 494 376 494 452C494 500 452 520 418 520C484 520 532 556 532 614C532 682 470 712 414 704C366 697 338 664 334 622M524 580C566 574 572 508 624 508C668 508 690 546 690 586C690 634 648 660 604 640M528 382C556 432 646 432 676 378"/><path d="M604 336v.1" stroke-width="58"/></g>',x:'<path d="M6 6l12 12M18 6L6 18"/>',prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const I=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n=='check'?3:2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+const CK=`<span class="ck">${I('check')}</span>`;
+
+/* ---------- saved data: flat documents, saved as small patches ---------- */
+const LS='my12wy';let D={},pend={},col=null,ready=false,busy=new Set(),server={};
+try{const s=JSON.parse(localStorage.getItem(LS)||'{}');D=s.D||{};pend=s.pend||{}}catch{}
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({D}))}catch{sync('This phone could not save that. Free up some space and try again.')}};
+const doc=id=>D[id]||{};
+function put(id,patch){D[id]={...doc(id),...patch};pend[id]={...pend[id],...patch};local();flush()}
+function sync(t){$('#sync').textContent=t}
+function flush(){pend={};local()}
+function connect(){navigator.storage?.persist?.().catch(()=>{});sync('Saved on this phone. Works offline.')}
+
+/* ---------- sums ---------- */
+const steps=w=>[...(W[w-1]?.[1]||[]).map((x,i)=>({id:'w'+w+'s'+(i+1),w,v:x[0]=='*',x:x.replace('*','')})),...Object.entries(doc('own')).filter(([,o])=>o&&o.w==w).map(([id,o])=>({id,w,x:o.x,own:1}))];
+const all=()=>W.flatMap((_,i)=>steps(i+1));
+const did=s=>doc('steps')[s.id];
+function count(id,w){
+  if(id=='video'||id=='step')return all().filter(s=>{const d=did(s);return d&&(id=='video')==!!s.v&&Math.max(1,wkOf(un(d)))==w}).length;
+  let n=0;for(let i=0;i<7;i++)if(doc('day-'+key(add(START,(w-1)*7+i)))[id])n++;return n;
+}
+const RULES=[...T,...AUTO];
+const score=w=>RULES.reduce((a,t)=>a+Math.min(1,count(t.id,w)/t.target),0)/RULES.length*100;
+const nextStep=()=>all().find(s=>!did(s));
+const onDay=d=>T.filter(t=>t.days.includes(dow(d)));
+const dayPct=d=>{const l=onDay(d),x=doc('day-'+key(d));return l.length?l.filter(t=>x[t.id]).length/l.length:0};
+const saved=()=>Object.values(doc('money')).reduce((a,e)=>a+(e?e.a:0),0);
+const jobs=()=>Object.entries(D).filter(([k,j])=>k.startsWith('job-')&&!j.del).map(([k,j])=>({k,...j})).sort((a,b)=>b.date<a.date?-1:1);
+
+/* ---------- state of the screen ---------- */
+const TABS=[['today','Today'],['career','Career'],['score','Score'],['money','Money'],['goals','Goals']];
+const thisW=()=>clampW(wkOf(new Date()));
+let u={tab:'today',day:null,w:thisW(),sw:Math.min(12,thisW()),seg:'steps',draft:{}};
+const selDay=()=>{let d=u.day?un(u.day):new Date();if(d<START)d=START;const end=add(START,90);return d>end?end:d};
+
+const star=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-9C1-2 2-1 9 0 2 1 1 2 0 9-1 2-2 1-9 0-2-1-1-2 0-9Z" fill="${c}"/>`;
+const OM='M356 436C378 384 494 376 494 452C494 500 452 520 418 520C484 520 532 556 532 614C532 682 470 712 414 704C366 697 338 664 334 622M524 580C566 574 572 508 624 508C668 508 690 546 690 586C690 634 648 660 604 640M528 382C556 432 646 432 676 378';
+const scene=k=>{const lit=k==1?12:k?Math.max(1,Math.floor(k*12)):0;return `<svg viewBox="0 0 208 222" role="img" aria-label="An Om in a sun with ${lit} of 12 rays lit">${[...Array(12)].map((_,i)=>`<path transform="translate(104 104) rotate(${i*30})" d="M0-62C6-70 7-78 0-${i%2?88:96}C-7-78-6-70 0-62Z" fill="${i<lit?'#dab871':'var(--ray)'}"/>`).join('')}<circle cx="104" cy="104" r="56" fill="none" stroke="#dab871" stroke-width="1.500"/><circle cx="104" cy="104" r="51" fill="var(--petal)"/><g transform="translate(5.500 4) scale(.192)" fill="none" stroke="#fbf3ea" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"><path d="${OM}"/><path d="M604 336v.1" stroke-width="48"/></g>${star(24,30,.9,'var(--petal)')}${star(186,34,.6,'var(--leaf)')}${star(22,178,.6,'#ac7758')}${star(188,172,.9,'#ac7758')}<circle cx="40" cy="14" r="2.200" fill="var(--leaf)"/><circle cx="172" cy="196" r="2.400" fill="var(--petal)"/><text x="104" y="218" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="var(--goldink)">1111</text></svg>`};
+
+const tick=(id,on,title,hint,time,dis)=>`<button class="item ${on?'on':''}" data-a="${id}" aria-pressed="${!!on}" ${dis?'disabled':''}>${CK}<span class="t"><b>${esc(title)}</b>${hint?`<span class="h">${esc(hint)}</span>`:''}</span>${time?`<time>${time}</time>`:''}</button>`;
+const stepRow=s=>`<div class="row" style="gap:0;border-top:1px solid var(--line)">${tick('step:'+s.id,did(s),s.x,(s.v?'Portfolio video':'')+(did(s)?(s.v?' · ':'')+'Done '+fmt(un(did(s)),{day:'numeric',month:'short'}):'')).replace('class="item','style="border:0" class="item')}${s.own?`<button class="x" data-a="unown:${s.id}" aria-label="Remove step">${I('x')}</button>`:''}</div>`;
+
+/* ---------- screens ---------- */
+const V={
+today(){
+  const d=selDay(),k=key(d),x=doc('day-'+k),w=wkOf(d),t0=new Date(),pre=t0<START,future=k>now(),list=w<13?onDay(d):[],pct=dayPct(d),done=list.filter(t=>x[t.id]).length;
+  const mon=add(START,(w-1)*7),ns=nextStep(),to=gap(t0,START);
+  const extra=w<13?T.filter(t=>!t.days.includes(dow(d))):[];
+  const head=w==13?'Rest and review':pre?`${to} ${to==1?'day':'days'} to go`:`Week ${w}`;
+  const line=w==13?'Week 13. No daily list this week.':pre?`Week 1 starts ${fmt(START,{weekday:'long',day:'numeric',month:'long'})}`:pct==1?'Every ray is lit. All done today.':`${done} of ${list.length} done${k==now()?' today':''}`;
+  return `<div class="hero">${scene(w<13?pct:1)}<div class="datecard"><small>${fmt(pre?t0:d,{weekday:'long',day:'numeric',month:'long'})}</small><h1>${head}</h1><p>${line}</p></div></div>
+  <div class="days"><button data-a="wk:-1" aria-label="Previous week" ${w<=1?'disabled':''}>${I('prev')}</button>${[...Array(7)].map((_,i)=>{const e=add(mon,i);return `<button data-a="day:${key(e)}" aria-pressed="${key(e)==k}" aria-label="${fmt(e,{weekday:'long',day:'numeric',month:'long'})}">${fmt(e,{weekday:'narrow'})}<b>${e.getDate()}</b><i><u style="width:${w<13?dayPct(e)*100:0}%"></u></i></button>`}).join('')}<button data-a="wk:1" aria-label="Next week" ${w>=13?'disabled':''}>${I('next')}</button></div>
+  ${ns?`<section class="wine"><p class="mut">Your next career step${ns.w<thisW()&&!pre?', from Week '+ns.w:''}</p><h2 style="margin:4px 0 14px">${esc(ns.x)}</h2><div class="row" style="flex-wrap:wrap"><button class="btn" data-a="step:${ns.id}">${I('check').replace('class="i"','width="18"')} Done</button><button class="btn ghost" data-a="tab:career:${ns.w}">See Week ${ns.w}</button></div>${pre?'<p class="mut" style="margin-top:12px">Want a head start? You can tick career steps before 4 January and they count towards Week 1.</p>':''}</section>`:`<section class="wine"><h2>Every career step is done</h2><p class="mut">Add your own under Career if there is more you want to do.</p></section>`}
+  ${dow(d)==7&&w<13&&!pre?`<section class="tile pad"><h2>Sunday check-in</h2><p class="mut" style="margin:4px 0 12px">15 minutes, just you. Read your score and plan Week ${w+1}.</p><button class="btn" data-a="tab:score:${w}">Start check-in</button></section>`:''}
+  ${future&&list.length?`<p class="mut">${pre?'A look at your first week. ':''}You can tick these from ${fmt(d,{weekday:'long',day:'numeric',month:'long'})}.</p>`:''}
+  ${['Morning','Nap time','Afternoon','Evening'].map(p=>{const l=list.filter(t=>t.part==p);return l.length?`<section><h3 class="grp">${p}</h3><div class="tile">${l.map(t=>tick('t:'+t.id,x[t.id],t.n,t.hint,t.time,future)).join('')}</div></section>`:''}).join('')}
+  ${extra.length&&!future?`<section><h3 class="grp">Did something else today?</h3><div class="chips">${extra.map(t=>`<button class="chip" data-a="t:${t.id}" aria-pressed="${!!x[t.id]}">${esc(t.n)}</button>`).join('')}</div></section>`:''}`;
+},
+career(){
+  const vids=all().filter(s=>s.v&&did(s)).length,A=all().filter(s=>s.w<13),n=A.filter(did).length;
+  let b='';
+  if(u.seg=='steps'){const s=steps(u.w),dn=s.filter(did).length;b=`<div class="weeks" role="group" aria-label="Choose a week">${W.map((_,i)=>{const q=steps(i+1),f=q.every(did);return `<button class="tile" data-a="cw:${i+1}" aria-pressed="${u.w==i+1}" aria-label="Week ${i+1}">${i+1}<small>${f?'done':q.filter(did).length+'/'+q.length}</small></button>`}).join('')}</div>
+  <section><div class="row sp" style="margin:4px 4px 10px"><div><h2>Week ${u.w}: ${W[u.w-1][0]}</h2><p class="mut">${range(u.w)}</p></div><b style="flex:none">${dn} of ${s.length}</b></div><div class="tile">${s.map(stepRow).join('')}</div></section>
+  <form data-f="own" class="row"><label class="sr" for="own">Add your own step</label><input id="own" placeholder="Add your own step to Week ${u.w}" maxlength="160" autocomplete="off" value="${esc(u.draft.own)}"><button class="btn" aria-label="Add step">${I('plus').replace('class="i"','width="20"')}</button></form>`}
+  if(u.seg=='jobs'){const J=jobs();b=`<section class="tile pad"><div class="row sp"><h2>Applications</h2><b>${J.length} of ${JOBS}</b></div><div class="bar ${J.length>=JOBS?'full':''}" style="margin:10px 0 8px"><i style="width:${Math.min(100,J.length/JOBS*100)}%"></i></div><p class="mut">3 a week from Week 9, starting 1 March.</p></section>
+  ${J.length?`<div class="tile">${J.map(j=>`<div class="tac"><div class="row sp"><div><b>${esc(j.role||'UGC manager')}</b><p class="mut">${esc(j.company)} · applied ${fmt(un(j.date),{day:'numeric',month:'short'})}${/^(Applied)$/.test(j.status)?' · follow up '+fmt(add(un(j.date),7),{day:'numeric',month:'short'}):''}</p>${/^https?:\/\//.test(j.link||'')?`<a href="${esc(j.link)}" target="_blank" rel="noopener">Open job ad</a>`:''}${j.note?`<p style="font-size:15px">${esc(j.note)}</p>`:''}</div><button class="x" data-a="deljob:${j.k}" aria-label="Delete ${esc(j.company)}">${I('x')}</button></div><label class="sr" for="${j.k}">Status</label><select id="${j.k}" data-job="${j.k}" style="margin-top:8px">${STATUS.map(s=>`<option ${s==j.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div>`:''}
+  <form data-f="job" class="tile pad form"><h2>Log an application</h2><label>Company<input id="jc" required autocomplete="off" value="${esc(u.draft.jc)}"></label><label>Role<input id="jr" autocomplete="off" placeholder="UGC manager" value="${esc(u.draft.jr)}"></label><label>Link to the job ad<input id="jl" inputmode="url" autocomplete="off" placeholder="https://" value="${esc(u.draft.jl)}"></label><label>Date applied<input id="jd" type="date" value="${esc(u.draft.jd||now())}"></label><label>Notes<textarea id="jn">${esc(u.draft.jn)}</textarea></label><button class="btn">Save application</button></form>`}
+  if(u.seg=='links')b=`<section class="tile pad stack"><h2>Courses, about €100 in total</h2><p class="mut">Check the price, length and recent reviews before you pay.</p><ul class="plain"><li><a href="https://www.udemy.com/course/free-ugc-course/" target="_blank" rel="noopener">Free UGC course</a><br>A short one to start with</li><li><a href="https://www.udemy.com/course/become-ugc/" target="_blank" rel="noopener">Become UGC</a><br>Beginner creator course</li><li><a href="https://www.udemy.com/course/ugcguide2025/" target="_blank" rel="noopener">UGC guide</a><br>Portfolio, pricing, briefs and CapCut editing</li><li><a href="https://www.udemy.com/course/complete-guide-to-ugc/" target="_blank" rel="noopener">Complete guide to UGC</a><br>Shooting, editing and delivering for brands</li><li><a href="https://www.udemy.com/course/create-converting-ugc-content-so-brands-will-pay-you-more/" target="_blank" rel="noopener">Create converting UGC content</a><br>Strategy and reading results. The closest fit for management</li></ul></section>
+  <section class="tile pad stack"><h2>English-speaking UGC manager jobs</h2><p>Remote roles open to Europe are the best place to look.</p><ul class="plain"><li><b>Search for</b><br>UGC manager, UGC creator manager, creator manager, UGC specialist, influencer marketing manager (UGC)</li><li><b>Look on</b><br>Indeed, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://jobgether.com" target="_blank" rel="noopener">Jobgether</a>, <a href="https://builtinlondon.uk" target="_blank" rel="noopener">Built In London</a>, <a href="https://arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a></li><li><b>Check first</b><br>The countries they accept, the language and the time zone</li><li><b>Never pay to apply</b><br>Real employers do not charge applicants</li></ul></section>`;
+  return `<section class="wine"><h2>Become a UGC manager</h2><p class="mut" style="margin:4px 0 12px">${n} of ${A.length} steps done</p><div class="bar"><i style="width:${n/A.length*100}%"></i></div><p class="mut" style="margin:16px 0 8px">${vids} of 12 portfolio videos</p><div class="films" aria-hidden="true">${[...Array(12)].map((_,i)=>`<i class="${i<vids?'f':''}"></i>`).join('')}</div></section>
+  <div class="seg" role="group" aria-label="Career section">${[['steps','Steps'],['jobs','Jobs'],['links','Where to look']].map(([a,l])=>`<button data-a="seg:${a}" aria-pressed="${u.seg==a}">${l}</button>`).join('')}</div>${b}`;
+},
+score(){
+  const w=u.sw,s=Math.round(score(w)),cur=wkOf(new Date())==w,c=doc('check-'+w),C=2*Math.PI*62*.8;
+  return `<section class="wine row" style="gap:16px;background:var(--deep)"><div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><g transform="rotate(126 75 75)" fill="none" stroke-width="11" stroke-linecap="round"><circle cx="75" cy="75" r="62" stroke="#6f4b35" stroke-dasharray="${C} 999"/>${s?`<circle cx="75" cy="75" r="62" stroke="#dab871" stroke-dasharray="${C*s/100} 999"/>`:''}</g></svg><div><b>${s}%</b><span>${cur?'so far':'score'}</span></div></div><div><h2>Week ${w}</h2><p class="mut">${range(w)}</p><p style="margin-top:8px;font-size:15px">${s>=85?'A great week. Be proud of this one.':'85% is a great week. A low score is information, not failure.'}</p></div></section>
+  <section class="tile pad"><h2 style="margin-bottom:12px">Your 12 weeks</h2><div class="chart">${[...Array(12)].map((_,i)=>{const v=score(i+1);return `<button data-a="sw:${i+1}" aria-pressed="${w==i+1}" aria-label="Week ${i+1}, ${Math.round(v)}%" class="${v>=85?'g':''}"><span class="col"><i style="height:${v}%"></i></span>${i+1}</button>`}).join('')}<div class="target" style="bottom:calc(24px + (100% - 24px)*.85)"></div></div><p class="mut" style="margin-top:8px">The dashed line is 85%. Tap a week to open it.</p></section>
+  ${['Career','Health','Creative','Relationships'].map(g=>`<section><h3 class="grp">${{Creative:'Spiritual and creative',Relationships:'Relationships with others and self',Health:'Health and well-being'}[g]||g}</h3><div class="tile">${RULES.filter(t=>t.cat==g).map(t=>{const n=count(t.id,w);return `<div class="tac"><div class="row sp"><b>${t.n}</b><span style="flex:none;font-weight:800">${n} of ${t.target}</span></div><div class="bar ${n>=t.target?'full':''}"><i style="width:${Math.min(100,n/t.target*100)}%"></i></div></div>`}).join('')}</div></section>`).join('')}
+  <section class="tile pad form"><div><h2>Sunday check-in, Week ${w}</h2><p class="mut">Saves as you type.</p></div>${CHECK.map(([id,l])=>`<label>${l}<textarea id="c-${id}" data-check="${id}">${esc(c[id])}</textarea></label>`).join('')}<div><h3>Next up, Week ${w+1}: ${W[w][0]}</h3><ul class="plain" style="margin-top:8px">${steps(w+1).map(s=>`<li>${esc(s.x)}</li>`).join('')}</ul></div></section>`;
+},
+money(){
+  const s=saved(),w=Math.min(12,wkOf(new Date())),pace=Math.max(0,w)*125,E=Object.entries(doc('money')).filter(([,e])=>e).sort((a,b)=>b[1].d<a[1].d?-1:1),b=doc('budget');
+  return `<section class="wine"><p class="mut">Saved for the 12 weeks</p><p style="font-size:44px;font-weight:800;line-height:1.1">${eur(s)}</p><div class="bar" style="height:14px;margin:12px 0 8px"><i style="width:${Math.min(100,s/GOAL*100)}%"></i></div><p class="mut">${s>=GOAL?'You reached your €1,500 goal.':`${eur(GOAL-s)} to go to €1,500. `+(w<1?'€125 a week gets you there by 28 March.':s>=pace?`You are on pace for Week ${w}.`:`The pace for the end of Week ${w} is ${eur(pace)}.`)}</p></section>
+  <form data-f="money" class="tile pad form"><h2>Add savings</h2><div class="chips">${[25,50,125,250].map(n=>`<button type="button" class="chip" data-a="save:${n}">+ €${n}</button>`).join('')}</div><div class="row"><label class="sr" for="amt">Amount in euros</label><input id="amt" inputmode="decimal" placeholder="Other amount in euros" autocomplete="off" value="${esc(u.draft.amt)}"><button class="btn">Add</button></div></form>
+  ${E.length?`<section><h3 class="grp">What you have put aside</h3><div class="tile">${E.map(([id,e])=>`<div class="item"><span class="t"><b>€${e.a.toLocaleString('en-GB',{minimumFractionDigits:e.a%1?2:0,maximumFractionDigits:2})}</b><span class="h">${fmt(un(e.d),{weekday:'long',day:'numeric',month:'long'})}</span></span><button class="x" data-a="delsave:${id}" aria-label="Remove">${I('x')}</button></div>`).join('')}</div></section>`:''}
+  <section><h3 class="grp">Monthly budget session</h3><div class="tile">${BUDGET.map(([id,n,h])=>tick('budget:'+id,b[id],n+' budget',h)).join('')}</div></section>`;
+},
+goals(){return `<section class="wine" style="padding:28px 20px"><p class="quote">Everything that is meant for me is already mine</p></section>
+  <section class="tile pad"><h2>By Sunday 28 March 2027</h2><ul class="plain" style="margin-top:12px"><li><b>Upskilled</b><br>One UGC creator course and one UGC management course finished</li><li><b>Portfolio live</b><br>12 UGC videos on my own website, with UGC accounts to match</li><li><b>Job-ready</b><br>A UGC manager CV, a cover letter template and a complete Indeed profile</li><li><b>Applying</b><br>12 applications to English-speaking UGC manager roles, 3 a week from Week 9</li></ul></section>
+  <section class="tile pad"><h2>The rest of my life</h2><ul class="plain" style="margin-top:12px"><li><b>Health and well-being</b><br>Train 4 times a week, work towards handstands and pull-ups, eat enough, sleep by 9:30pm and move or breathe every day</li><li><b>Money</b><br>A budget every month and €1,500 saved</li><li><b>Spiritual and creative</b><br>Journal towards the farm, fall back in love with art and learn to step to drum and bass</li><li><b>Relationships with others and self</b><br>Gratitude every evening, a date night every week, kindness to myself, no scrolling or TV</li></ul></section>
+  <section class="tile pad"><h2>How it works</h2><ul class="plain" style="margin-top:12px"><li><b>Every day</b><br>Tick your list. A ray of the sun lights up as you go.</li><li><b>Three times a week</b><br>Do one small career step at nap time, and film one video at the weekend.</li><li><b>Every Sunday</b><br>Read your score, fill in the check-in and look at the next week.</li><li><b>Forgot to tick?</b><br>Tap any earlier day on Today and fill it in.</li></ul></section>
+  <section class="tile pad form"><div><h2>Backup</h2><p class="mut">Everything you tick is kept on this phone only. Save a backup now and then, for example at your Sunday check-in.</p></div><div class="row" style="flex-wrap:wrap"><button class="btn" data-a="backup">Save a backup</button><button class="btn ghost" data-a="restore">Restore</button></div><input id="bk-file" type="file" accept=".json,application/json,text/plain" hidden></section>`}
+};
+
+/* ---------- drawing and actions ---------- */
+let dirty=false;
+function draw(top){
+  $('#view').innerHTML=V[u.tab]();dirty=false;
+  $('#tabs div').innerHTML=TABS.map(([a,l])=>`<button data-a="tab:${a}" ${u.tab==a?'aria-current="page"':''}><span>${I(a)}</span>${l}</button>`).join('');
+  if(top)scrollTo(0,0);
+  const b=$('.weeks [aria-pressed=true]');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-120;
+}
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+function soft(){if(typing())dirty=true;else draw()}
+addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!typing())draw()},150));
+let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML='';t.append(Object.assign(document.createElement('span'),{textContent:msg}));if(undo){const b=Object.assign(document.createElement('button'),{textContent:'Undo'});b.onclick=()=>{undo();t.hidden=true;draw()};t.append(b)}else t.append(Object.assign(document.createElement('span'),{style:'width:4px'}));t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
+const okKey=k=>/^(day-\d{4}-\d\d-\d\d|steps|own|money|budget|job-\w+|check-\d+)$/.test(k);
+const act={
+  async backup(){
+    const name='12-week-year-backup-'+now()+'.json',f=new File([JSON.stringify({app:'my12wy',saved:now(),D})],name,{type:'application/json'});
+    try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
+    const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(f),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup saved')
+  },
+  restore(){$('#bk-file').click()},
+  tab(t,w){u.tab=t;if(t=='career'&&w){u.seg='steps';u.w=+w}if(t=='score'&&w)u.sw=+w;try{history.replaceState(null,'','#'+t)}catch{}draw(true)},
+  day(k){u.day=k;draw()},
+  wk(n){const d=add(selDay(),7*n);u.day=key(d<START?START:d);draw()},
+  t(id){const k='day-'+key(selDay()),v=!doc(k)[id];put(k,{[id]:v});if(v&&dayPct(selDay())==1)toast('Every ray is lit. Today’s list is done.');draw()},
+  step(id){const o=doc('steps')[id]||false,v=o?false:now();put('steps',{[id]:v});if(v){const s=all().find(s=>s.id==id);toast(steps(s.w).every(did)?`Week ${s.w} career steps all done`:'Step done',()=>put('steps',{[id]:o}))}draw()},
+  cw(w){u.w=+w;draw()},sw(w){u.sw=+w;draw(true)},seg(s){u.seg=s;draw()},
+  unown(id){const o=doc('own')[id];put('own',{[id]:false});toast('Step removed',()=>put('own',{[id]:o}));draw()},
+  save(n){const id=uid();put('money',{[id]:{a:+n,d:now()}});toast(`${eur(n)} added`,()=>put('money',{[id]:false}));draw()},
+  delsave(id){const o=doc('money')[id];put('money',{[id]:false});toast('Removed',()=>put('money',{[id]:o}));draw()},
+  budget(id){put('budget',{[id]:doc('budget')[id]?false:now()});draw()},
+  deljob(k){put(k,{del:true});toast('Application deleted',()=>put(k,{del:false}));draw()}
+};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');act[a]?.(...r)});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,v=i=>$('#'+i).value.trim();
+  if(f=='own'){if(!v('own'))return;put('own',{['o'+uid()]:{w:u.w,x:v('own')}});u.draft.own='';toast('Step added')}
+  if(f=='money'){const n=parseFloat(v('amt').replace(/[€\s]/g,'').replace(/,(\d{1,2})$/,'.$1').replace(/,/g,''));if(!(n>0)){toast('Type an amount above 0');return}u.draft.amt='';act.save(Math.round(n*100)/100)}
+  if(f=='job'){put('job-'+uid(),{company:v('jc'),role:v('jr'),link:v('jl'),date:v('jd')||now(),note:v('jn'),status:'Applied'});for(const i of['jc','jr','jl','jd','jn'])delete u.draft[i];toast('Application saved')}
+  document.activeElement?.blur();draw()});
+let ct;addEventListener('input',e=>{const t=e.target;if(t.dataset.check){const w=u.sw,id=t.dataset.check,val=t.value;D['check-'+w]={...doc('check-'+w),[id]:val};clearTimeout(ct);const go=()=>put('check-'+w,{[id]:val});act._c=go;ct=setTimeout(go,700)}else if(t.id&&!t.dataset.job)u.draft[t.id]=t.value});
+addEventListener('change',async e=>{
+  if(e.target.id=='bk-file'){const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{const b=JSON.parse(await f.text());if(b.app!='my12wy'||!b.D)throw 0;
+      const old=D,n={};for(const[k,v]of Object.entries(b.D))if(okKey(k)&&v&&typeof v=='object'&&Object.keys(v).every(x=>/^\w+$/.test(x)))n[k]=v;
+      D={...D,...n};local();draw();toast('Backup restored',()=>{D=old;local()})}
+    catch{toast('That file is not a 12 Week Year backup')}return}
+  if(e.target.dataset.check)act._c?.();if(e.target.dataset.job){put(e.target.dataset.job,{status:e.target.value});toast('Status updated')}});
+let seen=now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()!=seen){seen=now();u.day=null;u.w=thisW();u.sw=Math.min(12,thisW());soft()}});
+const hash=()=>{const h=location.hash.slice(1);if(V[h]&&h!=u.tab){u.tab=h;draw(true)}};addEventListener('hashchange',hash);
+function start(s){if(s?.tab)u={...u,...s};const h=location.hash.slice(1);if(V[h])u.tab=h;draw();connect()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>u);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{}))</script>
+</body></html>
