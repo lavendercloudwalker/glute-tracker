@@ -87,7 +87,8 @@ ul.plain{margin:0;padding:0;list-style:none}ul.plain li{padding:10px 0;border-to
 <script>
 {
 /* ---------- plan data ---------- */
-const START=new Date(2027,0,4), GOAL=1500, JOBS=12;
+const START=new Date(2027,0,4), GOAL=1500, JOBS=12; // GOAL is per month
+const MONTHS=[['2027-01','January'],['2027-02','February'],['2027-03','March']];
 const T=[ // id, name, category, target per week, days (1=Mon), time, part of day, hint
 ['calm','Meditation, yoga or breathwork','Health',7,[1,2,3,4,5,6,7],'07:45','Morning','Any length counts'],
 ['workout','Workout with progressive overload','Health',4,[1,2,4,5],'08:45','Morning','Add a rep, a second or a harder version'],
@@ -128,7 +129,7 @@ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const un=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c)};
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const gap=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
-const fmt=(d,o)=>d.toLocaleDateString('en-GB',o), eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o), eur=n=>{n=Math.round(n*100)/100;return '€'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
 const wkOf=d=>Math.floor(gap(START,d)/7)+1, dow=d=>d.getDay()||7;
 const range=w=>{const a=add(START,(w-1)*7),b=add(a,6);return fmt(a,{day:'numeric',...(a.getMonth()!=b.getMonth()&&{month:'long'})})+' to '+fmt(b,{day:'numeric',month:'long'})};
 const now=()=>key(new Date()), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -160,7 +161,8 @@ const score=w=>RULES.reduce((a,t)=>a+Math.min(1,count(t.id,w)/t.target),0)/RULES
 const nextStep=()=>all().find(s=>!did(s));
 const onDay=d=>T.filter(t=>t.days.includes(dow(d)));
 const dayPct=d=>{const l=onDay(d),x=doc('day-'+key(d));return l.length?l.filter(t=>x[t.id]).length/l.length:0};
-const saved=()=>Object.values(doc('money')).reduce((a,e)=>a+(e?e.a:0),0);
+const mOf=k=>{const m=k.slice(0,7);return m<MONTHS[0][0]?0:m>MONTHS[2][0]?2:MONTHS.findIndex(x=>x[0]==m)};
+const saved=m=>Object.values(doc('money')).reduce((a,e)=>a+(e&&(m==null||mOf(e.d)==m)?e.a:0),0);
 const jobs=()=>Object.entries(D).filter(([k,j])=>k.startsWith('job-')&&!j.del).map(([k,j])=>({k,...j})).sort((a,b)=>b.date<a.date?-1:1);
 
 /* ---------- state of the screen ---------- */
@@ -214,15 +216,16 @@ score(){
   <section class="tile pad form"><div><h2>Sunday check-in, Week ${w}</h2><p class="mut">Saves as you type.</p></div>${CHECK.map(([id,l])=>`<label>${l}<textarea id="c-${id}" data-check="${id}">${esc(c[id])}</textarea></label>`).join('')}<div><h3>Next up, Week ${w+1}: ${W[w][0]}</h3><ul class="plain" style="margin-top:8px">${steps(w+1).map(s=>`<li>${esc(s.x)}</li>`).join('')}</ul></div></section>`;
 },
 money(){
-  const s=saved(),w=Math.min(12,wkOf(new Date())),pace=Math.max(0,w)*125,E=Object.entries(doc('money')).filter(([,e])=>e).sort((a,b)=>b[1].d<a[1].d?-1:1),b=doc('budget');
-  return `<section class="wine"><p class="mut">Saved for the 12 weeks</p><p style="font-size:44px;font-weight:800;line-height:1.1">${eur(s)}</p><div class="bar" style="height:14px;margin:12px 0 8px"><i style="width:${Math.min(100,s/GOAL*100)}%"></i></div><p class="mut">${s>=GOAL?'You reached your €1,500 goal.':`${eur(GOAL-s)} to go to €1,500. `+(w<1?'€125 a week gets you there by 28 March.':s>=pace?`You are on pace for Week ${w}.`:`The pace for the end of Week ${w} is ${eur(pace)}.`)}</p></section>
-  <form data-f="money" class="tile pad form"><h2>Add savings</h2><div class="chips">${[25,50,125,250].map(n=>`<button type="button" class="chip" data-a="save:${n}">+ €${n}</button>`).join('')}</div><div class="row"><label class="sr" for="amt">Amount in euros</label><input id="amt" inputmode="decimal" placeholder="Other amount in euros" autocomplete="off" value="${esc(u.draft.amt)}"><button class="btn">Add</button></div></form>
+  const m=mOf(now()),n=MONTHS[m][1],s=saved(m),all3=saved(),E=Object.entries(doc('money')).filter(([,e])=>e).sort((a,b)=>b[1].d<a[1].d?-1:1),b=doc('budget');
+  return `<section class="wine"><p class="mut">${n} savings</p><p style="font-size:44px;font-weight:800;line-height:1.1">${eur(s)}</p><div class="bar" style="height:14px;margin:12px 0 8px"><i style="width:${Math.min(100,s/GOAL*100)}%"></i></div><p class="mut">${s>=GOAL?`You reached your ${eur(GOAL)} for ${n}.`:`${eur(GOAL-s)} to go to ${eur(GOAL)} this month.`}${now()<MONTHS[0][0]?' Anything you add before January counts towards January.':''}</p></section>
+  <section class="tile"><div class="tac"><div class="row sp"><h2>All three months</h2><b style="flex:none">${eur(all3)} of ${eur(GOAL*3)}</b></div></div>${MONTHS.map(([,l],i)=>{const v=saved(i);return `<div class="tac"><div class="row sp"><b>${l}</b><span style="flex:none;font-weight:800">${eur(v)} of ${eur(GOAL)}</span></div><div class="bar ${v>=GOAL?'full':''}"><i style="width:${Math.min(100,v/GOAL*100)}%"></i></div></div>`}).join('')}</section>
+  <form data-f="money" class="tile pad form"><h2>Add savings</h2><div class="chips">${[50,100,250,500].map(n=>`<button type="button" class="chip" data-a="save:${n}">+ €${n}</button>`).join('')}</div><div class="row"><label class="sr" for="amt">Amount in euros</label><input id="amt" inputmode="decimal" placeholder="Other amount in euros" autocomplete="off" value="${esc(u.draft.amt)}"><button class="btn">Add</button></div></form>
   ${E.length?`<section><h3 class="grp">What you have put aside</h3><div class="tile">${E.map(([id,e])=>`<div class="item"><span class="t"><b>€${e.a.toLocaleString('en-GB',{minimumFractionDigits:e.a%1?2:0,maximumFractionDigits:2})}</b><span class="h">${fmt(un(e.d),{weekday:'long',day:'numeric',month:'long'})}</span></span><button class="x" data-a="delsave:${id}" aria-label="Remove">${I('x')}</button></div>`).join('')}</div></section>`:''}
   <section><h3 class="grp">Monthly budget session</h3><div class="tile">${BUDGET.map(([id,n,h])=>tick('budget:'+id,b[id],n+' budget',h)).join('')}</div></section>`;
 },
 goals(){return `<section class="wine" style="padding:28px 20px"><p class="quote">Everything that is meant for me is already mine</p></section>
   <section class="tile pad"><h2>By Sunday 28 March 2027</h2><ul class="plain" style="margin-top:12px"><li><b>Upskilled</b><br>One UGC creator course and one UGC management course finished</li><li><b>Portfolio live</b><br>12 UGC videos on my own website, with UGC accounts to match</li><li><b>Job-ready</b><br>A UGC manager CV, a cover letter template and a complete Indeed profile</li><li><b>Applying</b><br>12 applications to English-speaking UGC manager roles, 3 a week from Week 9</li></ul></section>
-  <section class="tile pad"><h2>The rest of my life</h2><ul class="plain" style="margin-top:12px"><li><b>Health and well-being</b><br>Train 4 times a week, work towards handstands and pull-ups, eat enough, sleep by 9:30pm and move or breathe every day</li><li><b>Money</b><br>A budget every month and €1,500 saved</li><li><b>Spiritual and creative</b><br>Journal towards the farm, fall back in love with art and learn to step to drum and bass</li><li><b>Relationships with others and self</b><br>Gratitude every evening, a date night every week, kindness to myself, no scrolling or TV</li></ul></section>
+  <section class="tile pad"><h2>The rest of my life</h2><ul class="plain" style="margin-top:12px"><li><b>Health and well-being</b><br>Train 4 times a week, work towards handstands and pull-ups, eat enough, sleep by 9:30pm and move or breathe every day</li><li><b>Money</b><br>A budget and €1,500 saved every month</li><li><b>Spiritual and creative</b><br>Journal towards the farm, fall back in love with art and learn to step to drum and bass</li><li><b>Relationships with others and self</b><br>Gratitude every evening, a date night every week, kindness to myself, no scrolling or TV</li></ul></section>
   <section class="tile pad"><h2>How it works</h2><ul class="plain" style="margin-top:12px"><li><b>Every day</b><br>Tick your list. A ray of the sun lights up as you go.</li><li><b>Three times a week</b><br>Do one small career step at nap time, and film one video at the weekend.</li><li><b>Every Sunday</b><br>Read your score, fill in the check-in and look at the next week.</li><li><b>Forgot to tick?</b><br>Tap any earlier day on Today and fill it in.</li></ul></section>
   <section class="tile pad form"><div><h2>Backup</h2><p class="mut">Everything you tick is kept on this phone only. Save a backup now and then, for example at your Sunday check-in.</p></div><div class="row" style="flex-wrap:wrap"><button class="btn" data-a="backup">Save a backup</button><button class="btn ghost" data-a="restore">Restore</button></div><input id="bk-file" type="file" accept=".json,application/json,text/plain" hidden></section>`}
 };
