@@ -1,5 +1,5 @@
 // My 12 Week Year. Bump this number whenever you upload a new version of the app
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'twelve-week-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 

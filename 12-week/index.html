@@ -220,6 +220,7 @@ money(){
   const m=mOf(now()),n=MONTHS[m][1],s=saved(m),all3=saved(),E=Object.entries(doc('money')).filter(([,e])=>e).sort((a,b)=>b[1].d<a[1].d?-1:1),b=doc('budget');
   return `<section class="wine"><p class="mut">${n} savings</p><p style="font-size:44px;font-weight:800;line-height:1.1">${eur(s)}</p><div class="bar" style="height:14px;margin:12px 0 8px"><i style="width:${Math.min(100,s/GOAL*100)}%"></i></div><p class="mut">${s>=GOAL?`You reached your ${eur(GOAL)} for ${n}.`:`${eur(GOAL-s)} to go to ${eur(GOAL)} this month.`}${now()<MONTHS[0][0]?' Anything you add before January counts towards January.':''}</p></section>
   <section class="tile"><div class="tac"><div class="row sp"><h2>Jan to March</h2><b style="flex:none">${eur(all3)} of ${eur(GOAL*3)}</b></div></div>${MONTHS.map(([,l],i)=>{const v=saved(i);return `<div class="tac"><div class="row sp"><b>${l}</b><span style="flex:none;font-weight:800">${eur(v)} of ${eur(GOAL)}</span></div><div class="bar ${v>=GOAL?'full':''}"><i style="width:${Math.min(100,v/GOAL*100)}%"></i></div><p class="mut" style="margin-top:6px;font-size:14px">${weds(i)} Wednesdays (${eur(weds(i)*WEEKLY)})${weds(i)*WEEKLY<GOAL?` + ${eur(GOAL-weds(i)*WEEKLY)} extra`:' covers it'}</p></div>`}).join('')}</section>
+  <section class="tile pad form"><div class="row sp"><h2>Total savings</h2><b style="font-size:26px;flex:none">${eur(all3+(doc('pot').start||0))}</b></div><label>Already saved before January<input id="pot" inputmode="decimal" autocomplete="off" placeholder="Type the amount" value="${doc('pot').start?eur(doc('pot').start):''}"></label><p class="mut" style="font-size:14px">This adds to your total but not to your monthly goals.</p></section>
   <form data-f="money" class="tile pad form"><h2>Add savings</h2><div class="chips"><button type="button" class="chip" data-a="save:${WEEKLY}">+ ${eur(WEEKLY)} Wednesday</button>${[50,100,250].map(n=>`<button type="button" class="chip" data-a="save:${n}">+ €${n}</button>`).join('')}</div><div class="row"><label class="sr" for="amt">Amount in euros</label><input id="amt" inputmode="decimal" placeholder="Other amount in euros" autocomplete="off" value="${esc(u.draft.amt)}"><button class="btn">Add</button></div></form>
   ${E.length?`<section><h3 class="grp">What you have put aside</h3><div class="tile">${E.map(([id,e])=>`<div class="item"><span class="t"><b>€${e.a.toLocaleString('en-GB',{minimumFractionDigits:e.a%1?2:0,maximumFractionDigits:2})}</b><span class="h">${fmt(un(e.d),{weekday:'long',day:'numeric',month:'long'})}</span></span><button class="x" data-a="delsave:${id}" aria-label="Remove">${I('x')}</button></div>`).join('')}</div></section>`:''}
   <section><h3 class="grp">Monthly budget session</h3><div class="tile">${BUDGET.map(([id,n,h])=>tick('budget:'+id,b[id],n+' budget',h)).join('')}</div></section>`;
@@ -243,7 +244,8 @@ const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'
 function soft(){if(typing())dirty=true;else draw()}
 addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!typing())draw()},150));
 let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML='';t.append(Object.assign(document.createElement('span'),{textContent:msg}));if(undo){const b=Object.assign(document.createElement('button'),{textContent:'Undo'});b.onclick=()=>{undo();t.hidden=true;draw()};t.append(b)}else t.append(Object.assign(document.createElement('span'),{style:'width:4px'}));t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
-const okKey=k=>/^(day-\d{4}-\d\d-\d\d|steps|own|money|budget|job-\w+|check-\d+)$/.test(k);
+const euros=s=>{s=s.replace(/[€\s]/g,'');if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'');return parseFloat(s.replace(/,(\d{1,2})$/,'.$1').replace(/,/g,''))};
+const okKey=k=>/^(day-\d{4}-\d\d-\d\d|steps|own|money|budget|pot|job-\w+|check-\d+)$/.test(k);
 const act={
   async backup(){
     const name='12-week-year-backup-'+now()+'.json',f=new File([JSON.stringify({app:'my12wy',saved:now(),D})],name,{type:'application/json'});
@@ -266,17 +268,17 @@ const act={
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');act[a]?.(...r)});
 addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,v=i=>$('#'+i).value.trim();
   if(f=='own'){if(!v('own'))return;put('own',{['o'+uid()]:{w:u.w,x:v('own')}});u.draft.own='';toast('Step added')}
-  if(f=='money'){const n=parseFloat(v('amt').replace(/[€\s]/g,'').replace(/,(\d{1,2})$/,'.$1').replace(/,/g,''));if(!(n>0)){toast('Type an amount above 0');return}u.draft.amt='';act.save(Math.round(n*100)/100)}
+  if(f=='money'){const n=euros(v('amt'));if(!(n>0)){toast('Type an amount above 0');return}u.draft.amt='';act.save(Math.round(n*100)/100)}
   if(f=='job'){put('job-'+uid(),{company:v('jc'),role:v('jr'),link:v('jl'),date:v('jd')||now(),note:v('jn'),status:'Applied'});for(const i of['jc','jr','jl','jd','jn'])delete u.draft[i];toast('Application saved')}
   document.activeElement?.blur();draw()});
-let ct;addEventListener('input',e=>{const t=e.target;if(t.dataset.check){const w=u.sw,id=t.dataset.check,val=t.value;D['check-'+w]={...doc('check-'+w),[id]:val};clearTimeout(ct);const go=()=>put('check-'+w,{[id]:val});act._c=go;ct=setTimeout(go,700)}else if(t.id&&!t.dataset.job)u.draft[t.id]=t.value});
+let ct;addEventListener('input',e=>{const t=e.target;if(t.dataset.check){const w=u.sw,id=t.dataset.check,val=t.value;D['check-'+w]={...doc('check-'+w),[id]:val};clearTimeout(ct);const go=()=>put('check-'+w,{[id]:val});act._c=go;ct=setTimeout(go,700)}else if(t.id&&t.id!='pot'&&!t.dataset.job)u.draft[t.id]=t.value});
 addEventListener('change',async e=>{
   if(e.target.id=='bk-file'){const f=e.target.files[0];e.target.value='';if(!f)return;
     try{const b=JSON.parse(await f.text());if(b.app!='my12wy'||!b.D)throw 0;
       const old=D,n={};for(const[k,v]of Object.entries(b.D))if(okKey(k)&&v&&typeof v=='object'&&Object.keys(v).every(x=>/^\w+$/.test(x)))n[k]=v;
       D={...D,...n};local();draw();toast('Backup restored',()=>{D=old;local()})}
     catch{toast('That file is not a 12 Week Year backup')}return}
-  if(e.target.dataset.check)act._c?.();if(e.target.dataset.job){put(e.target.dataset.job,{status:e.target.value});toast('Status updated')}});
+  if(e.target.dataset.check)act._c?.();if(e.target.id=='pot'){const n=euros(e.target.value.trim()||'0');if(n>=0){put('pot',{start:Math.round(n*100)/100});toast('Saved')}else toast('Type an amount, such as 1200');soft();return}if(e.target.dataset.job){put(e.target.dataset.job,{status:e.target.value});toast('Status updated')}});
 let seen=now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()!=seen){seen=now();u.day=null;u.w=thisW();u.sw=Math.min(12,thisW());soft()}});
 const hash=()=>{const h=location.hash.slice(1);if(V[h]&&h!=u.tab){u.tab=h;draw(true)}};addEventListener('hashchange',hash);
 function start(s){if(s?.tab)u={...u,...s};const h=location.hash.slice(1);if(V[h])u.tab=h;draw();connect()}
